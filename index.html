@@ -138,7 +138,6 @@ footer hr{border:none;border-top:2px solid var(--line);margin:16px 0}
 .payScreen,.waitScreen{text-align:center}.queueBig{font-size:21px;font-weight:900;color:var(--deep)}
 details.monthBox{background:#f6efda;border-radius:20px;padding:14px;margin:12px 0}
 details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
-/* АСПАЗ ПАНЕЛІ 6 ҚАТАР, ЕНІ СЫЯДЫ */
 #chefView{background:#021400;min-height:100vh;overflow-x:hidden;max-width:100vw}
 #chefView .darkHero{background:#021400;border-bottom:3px solid #c99700;margin:0;border-radius:0;padding:12px 14px}
 .chefHead{display:flex;align-items:center;gap:9px;color:#fff;flex-wrap:wrap;max-width:100%}
@@ -152,7 +151,7 @@ details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
 @media(min-width:701px){.chefGrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .chefCard{border-radius:16px;padding:9px;color:#fff;border:2px solid;min-width:0;overflow:hidden}
 .chefCard.green{background:linear-gradient(165deg,#063d00,#021400);border-color:#3fae00;box-shadow:0 0 14px rgba(63,174,0,.5)}
-.chefCard.red{background:linear-gradient(165deg,#4a0500,#1a0200);border-color:#ff2400;box-shadow:0 0 14px rgba(255,36,0,.4)}
+.chefCard.red{background:linear-gradient(165deg,#4a0500,#1a0200);border-color:#ff2400;animation:cardPulse 1s infinite}
 .chefTop{display:flex;align-items:center;gap:7px;min-width:0}
 .chefCode{width:34px;height:30px;border-radius:99px;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;flex:0 0 34px}
 .green .chefCode{background:#12c400}.red .chefCode{background:#ff2400}
@@ -162,7 +161,7 @@ details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
 .chefPrice{color:#ffd60a;font-size:14px;font-weight:900;white-space:nowrap}
 .chefBtn{width:100%;border:none;border-radius:99px;padding:9px 2px;font-weight:800;font-family:inherit;font-size:12px;margin-top:8px;cursor:pointer;color:#fff;white-space:normal;line-height:1.25}
 .chefBtn.accept{background:#12a800;border:2px solid #3fae00}
-.chefBtn.wait{background:#d40000;border:2px solid #ff2400}
+.chefBtn.wait{background:#d40000;border:2px solid #ff2400;font-size:15px;padding:12px 4px}
 .chefFoot{display:flex;align-items:center;gap:10px;padding:11px 12px;border-top:3px solid #c99700;color:#fff;background:#021400;flex-wrap:wrap;max-width:100%}
 .refreshBtn{background:#0a5c00;border:2px solid #3fae00;color:#fff;border-radius:99px;padding:9px 18px;font-weight:900;font-family:inherit;font-size:15px;cursor:pointer}
 .chefNow{font-size:16px;font-weight:700;margin:0 auto}
@@ -175,11 +174,20 @@ details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
 .timeBtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:7px}
 .timeBtns button{border:none;border-radius:9px;padding:7px 0;font-weight:900;font-family:inherit;font-size:10px;cursor:pointer;min-width:0}
 .timeBtns .minus{background:#1d4d05;color:#b7f28a}.timeBtns .plus{background:#5c2d00;color:#ffb35c}
+@keyframes ringShake{0%,100%{transform:rotate(0) scale(1)}10%{transform:rotate(14deg) scale(1.15)}20%{transform:rotate(-14deg) scale(1.15)}30%{transform:rotate(12deg) scale(1.12)}40%{transform:rotate(-12deg) scale(1.12)}50%{transform:rotate(8deg) scale(1.08)}60%{transform:rotate(-8deg) scale(1.08)}70%{transform:rotate(0) scale(1)}}
+.ringBell{display:inline-block;font-size:26px;animation:ringShake .9s infinite;transform-origin:top center}
+@keyframes cardPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,36,0,.7)}50%{box-shadow:0 0 0 10px rgba(255,36,0,0)}}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="logo" onclick="openOwner()">ҚҰЛЖА КАФЕСІ!</div><div class="oyu"></div></div>
 <div id="syncStatus">🔄 Серверге қосылып жатыр...</div>
+<div id="orderAlert" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(255,36,0,.95);color:#fff;text-align:center;padding:80px 16px" onclick="this.style.display='none'">
+<div class="ringBell" style="font-size:90px">🔔</div>
+<div id="orderAlertTitle" style="font-size:44px;font-weight:900;line-height:1.1">ТАПСЫРЫС<br>ТҮСТІ!</div>
+<div id="orderAlertText" style="font-size:22px;font-weight:800;margin:18px 0"></div>
+<button class="btn3d" style="font-size:20px;padding:16px 30px">Көрдім ✓</button>
+</div>
 
 <div class="view active" id="clientView">
 <div class="welcome"><h1>Құлжаға – қош келдіңіз!</h1><p>Дәм мен берекенің мекені!</p>
@@ -187,23 +195,22 @@ details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
 <div class="roleCard orange" onclick="openChef()"><b>АСПАЗ</b><span>дәмге ғашық етеді! Әр асы – ерекше дәм!</span></div></div>
 <div class="addCard" onclick="openOwner()"><div class="addIcon">▦</div><div><h3>Мәзірге тағам қосу</h3><p>Бөлек бет ашылады · фотосымен қосасыз · клиент көрмейді</p></div><div class="plusCircle">+</div></div>
 <h2>Мәзір</h2>
-<p class="menuDesc">Тапсырыс беріп, алдын ала төлейсіз. Аспаз «Қабылдадым» батырмасын басқанда ғана уақыт есебі басталады. Лагман, екінші тағамдар мен салаттардың фотосы кафе мәзірінің беттерінен алынды.</p>
+<p class="menuDesc">Тапсырыс беріп, алдын ала төлейсіз. Аспаз қоңырауды басып қабылдағанда ғана уақыт есебі басталады.</p>
 <div class="placeRow">
 <div class="placeCard on" id="placeTableCard" onclick="setPlace('table')"><span style="font-size:28px">🍴</span><b>Осында жеу ✓</b><span>Үстелге әкеледі</span></div>
 <div class="placeCard" id="placeTakeCard" onclick="setPlace('take')"><span style="font-size:28px">🛍️</span><b>Алып кету</b><span>Үйге алып кетесіз</span></div>
 </div>
 <div class="tables" id="tablesRow">Үстел: <span id="tableBtns"></span></div>
-<p class="menuDesc" id="takeNote" style="display:none">Алып кетуде үстел таңдалмайды. Төлеген соң алу нөмірі және кезекте нешінші орында тұрғаныңыз көрсетіледі.</p>
+<p class="menuDesc" id="takeNote" style="display:none">Алып кетуде үстел таңдалмайды.</p>
 <div id="menuList"></div>
 <div class="panel" id="checkout" style="display:none">
 <h2 style="margin:0 0 8px;font-size:22px">🧾 Тапсырыс</h2><div id="cartList"></div>
-<p style="color:var(--muted);font-weight:600;font-size:14px">Төлемнен кейін тапсырыс аспазға кетеді. Уақыт есебі аспаз «Қабылдадым» басқанда басталады.</p>
 <div class="field"><label>Алдын ала төлем</label>
 <div class="radio"><button id="payKaspi" class="on" onclick="setPay('Kaspi QR')">Kaspi QR</button><button id="payCard" onclick="setPay('Карта')">💳 Карта</button></div></div>
 <button class="btn3d green" style="width:100%;font-size:18px;padding:16px" id="payBtn" onclick="openPay()">Төлеу</button>
 </div>
 <div class="panel payScreen" id="payScreen" style="display:none"></div>
-<div class="panel waitScreen" id="myOrder" style="display:none"></div>
+<div id="myOrder" style="display:none"></div>
 <footer>Бағасы мен фотосы кафе мәзірінің беттерінен алынды.<br>Бетте «Қызмет көрсету 10%» деп жазылған.<hr>ҚҰЛЖА · Луговский 29 · 8 777 349 44 12</footer>
 </div>
 
@@ -215,16 +222,15 @@ details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
 <span class="queue" id="chefQueue">🔔 Кезек: 0</span><span class="sep"></span><span class="gear">⚙️</span>
 </div>
 <br><button class="backPill" onclick="show('clientView')">Мәзірге қайту</button>
+<button class="backPill" id="soundBtn" onclick="enableSound()">🔔 Дауысты қосу</button>
 <div id="chefEmpty" class="chefEmpty">
 <svg viewBox="0 0 100 100" fill="none" stroke="#c8d4ab" stroke-width="3" stroke-linecap="round"><path d="M28 62c-10-2-16-10-14-19 2-8 9-13 17-12 2-9 10-15 19-15s17 6 19 15c8-1 15 4 17 12 2 9-4 17-14 19"/><path d="M28 62v18h44V62"/><path d="M28 72h44"/></svg>
-<h2>Тапсырыс жоқ</h2><p>Жаңа тапсырыс келгенде осы жерде үлкен болып шығады.</p></div>
+<h2>Тапсырыс жоқ</h2><p>Жаңа тапсырыс келгенде қоңырау шырылдайды.</p></div>
 </div>
 <div id="chefList"></div>
 <div class="chefFoot">
 <button class="refreshBtn" onclick="loadData()">↻ Жаңарту</button>
-<span style="width:2px;height:32px;background:#c99700"></span>
 <span class="chefNow" id="chefNow">🕐 Қазір: --:--</span>
-<span style="width:2px;height:32px;background:#c99700"></span>
 <span class="orn">❦❦❦</span>
 </div>
 </div>
@@ -233,6 +239,7 @@ details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
 <div class="darkHero"><h1>Менеджер<br>кабинеті</h1>
 <div class="cashRow"><div class="date" id="managerDate"></div><div><div class="cashLabel">БҮГІНГІ КАССА</div><div class="cashSum" id="todayCash">0 тг</div></div></div>
 <button class="backPill" onclick="show('clientView')">Мәзірге қайту</button>
+<button class="backPill" onclick="enableSound()">🔔 Дауысты қосу</button>
 <div class="statGrid">
 <div class="statCard"><small><span class="dot" style="background:#ff2400"></span>ЖАҢА</small><b id="statNew">0</b></div>
 <div class="statCard"><small><span class="dot" style="background:#3fae00"></span>ПІСІП ЖАТЫР</small><b id="statCook">0</b></div>
@@ -245,7 +252,7 @@ details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
 </div></div>
 <div id="managerCurrent">
 <div class="codeChips" id="codeChips"></div>
-<p class="managerNote">🔒 Жаңа мен пісіп жатқанға батырма жоқ — күйді тек аспаз өзгертеді. Тек дайын тапсырысты архивке жібере аласыз.</p>
+<p class="managerNote">🔒 Күйді тек аспаз өзгертеді. Дайын болғанда қоңырау шығады, даяшы алып клиентке жеткізеді.</p>
 <div id="managerGroups"></div>
 </div>
 <div id="managerArchive" style="display:none">
@@ -258,7 +265,7 @@ details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
 <div id="archiveList"></div>
 <div class="cashPanel" id="cashPanel"></div>
 <div class="reportPanel"><h2>📁 Есеп сақтау</h2>
-<p>Касса жабылған соң есеп осында түседі, айлық қосынды өзі есептеледі. Өткен айда күнделік есептер жиналып, тек айлық көрініп тұрады. Керек есепті «Тұрсын» деп белгілеңіз, керек еместі өшіріңіз.</p>
+<p>Касса жабылған соң есеп осында түседі, айлық қосынды өзі есептеледі.</p>
 <div id="reportsList"></div></div>
 </div>
 <footer>ҚҰЛЖА · Луговский 29 · 8 777 349 44 12</footer>
@@ -266,7 +273,7 @@ details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
 
 <div class="view" id="ownerView">
 <div class="ownerHero"><div class="ownerTop"><h1>Мәзірге<br>тағам<br>қосу</h1><button class="btn3d" onclick="show('clientView')">← Мәзірге қайту</button></div>
-<p>Бұл — бөлек бет. Тағамды фотосымен қоссаңыз, ол мәзір бетіне шығады, клиент сонда көріп тапсырыс береді.</p></div>
+<p>Бұл — бөлек бет. Тағамды фотосымен қоссаңыз, ол мәзір бетіне шығады.</p></div>
 <div class="template"><h2>▦ Мәзір шаблоны</h2>
 <span class="lockBadge">🔒 Тек кафе иесіне көрінеді · клиент көрмейді</span>
 <p id="codesText"></p>
@@ -307,17 +314,85 @@ added.forEach(a=>{if(a.removed)delete map[a.code];else if(a.photoOverride){if(ma
 foods=Object.values(map).sort((a,b)=>a.code-b.code);}
 rebuildFoods();
 let cart={},spicy={},place='table',tableNo=1,pay='Kaspi QR',newPhotoData='',existPhotoCode=null,managerTab='current';
-let myOrderId=+localStorage.getItem('qulja_my')||null;
+let myOrderIds=JSON.parse(localStorage.getItem('qulja_mine')||'[]');
+let oldMy=+localStorage.getItem('qulja_my');if(oldMy&&!myOrderIds.includes(oldMy))myOrderIds.push(oldMy);
 const sections=[['hot','Ыстық тамақтар'],['lagman','Лагмандар'],['main','Екінші тағамдар'],['salad','Салаттар']];
 const MONTHS=['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым','Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан'];
 const DAYS=['Жексенбі','Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі'];
+const TABLE_WORDS=['','Бірінші','Екінші','Үшінші','Төртінші','Бесінші','Алтыншы'];
 let saving=false;
-async function loadData(){try{let r=await fetch(API+'/data');let d=await r.json();orders=d.orders||[];added=d.menuItems||[];reports=d.cashClosures||[];rebuildFoods();document.getElementById('syncStatus').textContent='✅ Серверге қосылды';renderAll();}catch(e){document.getElementById('syncStatus').textContent='❌ Тапсырыстар жүктелмеді. Байланысты тексеріп, қайта көріңіз.';}}
+let soundOn=false,audioCtx=null,knownOrders=null,knownStatus={};
+function enableSound(){
+try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+soundOn=true;playBell();
+let b=document.getElementById('soundBtn');if(b)b.textContent='🔔 Дауыс қосулы ✓';
+}
+function playBell(){
+if(!soundOn||!audioCtx)return;
+[0,350,700].forEach(delay=>{setTimeout(()=>{
+let o=audioCtx.createOscillator(),g=audioCtx.createGain();
+o.type='sine';o.frequency.value=1318;
+g.gain.setValueAtTime(0.5,audioCtx.currentTime);
+g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.6);
+o.connect(g);g.connect(audioCtx.destination);
+o.start();o.stop(audioCtx.currentTime+0.6);
+},delay);});
+if(navigator.vibrate)navigator.vibrate([200,100,200,100,200]);
+}
+function speakOrder(text){
+try{let u=new SpeechSynthesisUtterance(text);u.lang='kk-KZ';u.rate=0.9;u.volume=1;
+speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+}
+function tableVoice(o,suffix){
+let tn=+(o.place.match(/\d+/)||[0])[0];
+return o.place==='Алып кету'?'Алып кету, '+suffix+'! Алып кету, '+suffix+'!'
+:TABLE_WORDS[tn]+' үстел, '+suffix+'! '+TABLE_WORDS[tn]+' үстел, '+suffix+'!';
+}
+function showOrderAlert(o){
+let box=document.getElementById('orderAlert');
+box.style.background='rgba(255,36,0,.95)';
+document.getElementById('orderAlertTitle').innerHTML='ТАПСЫРЫС<br>ТҮСТІ!';
+document.getElementById('orderAlertText').innerHTML=
+(o.place==='Алып кету'?'🛍️ Алып кету':'🪑 '+o.place)+'<br>'+
+o.items.map(i=>i.code+'-'+i.spicy+' '+i.name+' ×'+i.qty).join('<br>');
+box.style.display='block';
+setTimeout(()=>{box.style.display='none';},8000);
+playBell();
+setTimeout(()=>speakOrder(tableVoice(o,'тапсырыс келді')),900);
+}
+function showReadyAlert(o){
+let box=document.getElementById('orderAlert');
+box.style.background='rgba(28,114,0,.96)';
+document.getElementById('orderAlertTitle').innerHTML='ДАЙЫН!';
+document.getElementById('orderAlertText').innerHTML=
+(o.place==='Алып кету'?'🛍️ Алып кету':'🪑 '+o.place)+'<br>'+
+o.items.map(i=>i.code+'-'+i.spicy+' '+i.name+' ×'+i.qty).join('<br>')+
+'<br>Даяшы алып, клиентке жеткізсін!';
+box.style.display='block';
+setTimeout(()=>{box.style.display='none';},8000);
+playBell();
+setTimeout(()=>speakOrder(tableVoice(o,'дайын')),900);
+}
+function checkBell(){
+if(knownOrders===null){knownOrders=new Set(orders.map(o=>o.id));orders.forEach(o=>knownStatus[o.id]=o.status);return;}
+let ring=false;
+orders.forEach(o=>{
+if(!knownOrders.has(o.id)){knownOrders.add(o.id);knownStatus[o.id]=o.status;
+if(document.getElementById('chefView').classList.contains('active')||document.getElementById('managerView').classList.contains('active'))showOrderAlert(o);}
+else if(knownStatus[o.id]!==o.status){
+knownStatus[o.id]=o.status;
+if(myOrderIds.includes(o.id)&&(o.status==='cooking'||o.status==='ready'))ring=true;
+if(o.status==='ready'&&document.getElementById('managerView').classList.contains('active'))showReadyAlert(o);
+}
+});
+if(ring)playBell();
+}
+async function loadData(){try{let r=await fetch(API+'/data');let d=await r.json();orders=d.orders||[];added=d.menuItems||[];reports=d.cashClosures||[];rebuildFoods();document.getElementById('syncStatus').textContent='✅ Серверге қосылды';renderAll();checkBell();}catch(e){document.getElementById('syncStatus').textContent='❌ Тапсырыстар жүктелмеді. Байланысты тексеріп, қайта көріңіз.';}}
 async function save(){if(saving)return;saving=true;try{await fetch(API+'/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orders:orders,menuItems:added,cashClosures:reports})});document.getElementById('syncStatus').textContent='✅ Сақталды '+new Date().toLocaleTimeString('kk-KZ');}catch(e){}saving=false;}
 setInterval(loadData,4000);
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));window.scrollTo(0,0);renderAll();}
-function openManager(){if(prompt('🔐 Менеджер паролі:')==='1111')show('managerView');else alert('❌ Қате пароль');}
-function openChef(){if(prompt('🔐 Аспаз паролі:')==='2222')show('chefView');else alert('❌ Қате пароль');}
+function openManager(){if(prompt('🔐 Менеджер паролі:')==='1111'){show('managerView');enableSound();}else alert('❌ Қате пароль');}
+function openChef(){if(prompt('🔐 Аспаз паролі:')==='2222'){show('chefView');enableSound();}else alert('❌ Қате пароль');}
 function openOwner(){if(prompt('🔐 Кафе иесі паролі:')==='20270218')show('ownerView');else alert('❌ Қате пароль');}
 function setPlace(p){place=p;document.getElementById('placeTableCard').classList.toggle('on',p==='table');document.getElementById('placeTakeCard').classList.toggle('on',p==='take');document.getElementById('tablesRow').style.display=p==='table'?'flex':'none';document.getElementById('takeNote').style.display=p==='take'?'block':'none';}
 function setTable(n){tableNo=n;renderTables();}
@@ -354,14 +429,14 @@ box.innerHTML=`<h2 style="margin:0;font-size:24px">Алдын ала төлем<
 <p style="font-size:16px;font-weight:700">${place==='take'?'🛍️ Алып кету · ~'+mins+' мин күтесіз':'🍴 Осында жеу · '+tableNo+'-үстел · ~'+mins+' мин'}</p>
 ${pay==='Kaspi QR'?'<div class="qr"><span>Kaspi QR</span></div><p style="font-size:16px;font-weight:700">Kaspi қосымшасымен сканерлеңіз</p>':'<div style="font-size:64px">💳</div><p style="font-size:16px;font-weight:700">Картаны немесе телефонды терминалға тигізіңіз</p>'}
 <button class="btn3d green" style="width:100%;font-size:18px;padding:16px" id="confirmPayBtn" onclick="confirmPay()">Төлеу · ${fmt(sum)} тг</button>
-<p style="color:var(--muted);font-weight:600;font-size:14px">Демо: нақты ақша алынбайды. Кафе Kaspi QR-ын қосқанда төлем шынайы болады.</p>`;
+<p style="color:var(--muted);font-weight:600;font-size:14px">Демо: нақты ақша алынбайды.</p>`;
 box.scrollIntoView({behavior:'smooth'});}
-async function confirmPay(){let btn=document.getElementById('confirmPayBtn');btn.textContent='Төлем тексерілуде…';btn.disabled=true;
+async function confirmPay(){enableSound();let btn=document.getElementById('confirmPayBtn');btn.textContent='Төлем тексерілуде…';btn.disabled=true;
 await new Promise(r=>setTimeout(r,1400));await placeOrder();document.getElementById('payScreen').style.display='none';}
 async function placeOrder(){let items=cartItems();if(!items.length)return;await loadData();
 let takeNo=orders.filter(o=>o.place==='Алып кету').length+1;
 let order={id:Date.now(),date:new Date().toISOString(),items:items,sum:items.reduce((s,i)=>s+i.price*i.qty,0),pay:pay,place:place==='table'?'Үстел №'+tableNo:'Алып кету',takeNo:place==='take'?takeNo:null,status:'waiting',readyAt:null,etaOffsetMin:0,closed:false,archived:false};
-orders.push(order);myOrderId=order.id;localStorage.setItem('qulja_my',myOrderId);cart={};await save();renderAll();
+orders.push(order);myOrderIds.push(order.id);localStorage.setItem('qulja_mine',JSON.stringify(myOrderIds));cart={};await save();renderAll();
 document.getElementById('myOrder').scrollIntoView({behavior:'smooth'});}
 function timeLeft(o){if(o.status!=='cooking'||!o.readyAt)return '00:00';let sec=Math.max(0,Math.floor((o.readyAt-Date.now())/1000));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
 function renderChef(){
@@ -394,7 +469,7 @@ ${accepted?`<div class="timeBox"><b>🕐 Уақытты өзгерту</b><br>
 <button class="plus" onclick="addTime(${o.id},10)">+10 мин</button>
 </div></div>`:''}
 <button class="chefBtn ${accepted?'accept':'wait'}" onclick="${accepted?'readyOrder':'acceptOrder'}(${o.id})">
-👨‍🍳 ${accepted?'Қабылдадым · Дайын':'Қабылданбаған'}
+${accepted?'🔔 Дайын · даяшыға хабарлау':'<span class="ringBell">🔔</span> Қабылдау'}
 </button>
 <button class="chefBtn" style="background:transparent;border:2px solid #7a2a1e;color:#ffb4a8" onclick="cancelOrder(${o.id})">❌ Болдырмау</button>
 </div>`;}).join('')
@@ -424,7 +499,7 @@ ${isTake?`<div style="margin-top:8px"><span style="color:#8a5a00;font-weight:800
 ${o.items.map(i=>`<div class="mItem"><span class="mItemCode mono">${i.code}-${i.spicy}</span><span>${i.name}</span><span class="mItemQty">×${i.qty}</span></div>`).join('')}
 <div class="mOrderMeta" style="margin-top:10px">🕐 ${o.status==='ready'?'дайын':o.status==='cooking'?timeLeft(o)+' қалды · аспаз '+(o.etaOffsetMin>0?'+':'')+(o.etaOffsetMin||0)+' мин':'00:00 · күтілуде — уақыт әлі басталмады'}</div>
 ${o.status==='ready'&&!o.archived?`<button class="archiveBtn" onclick="archiveOrder(${o.id})">🗄️ Берілді · архивке жіберу</button>
-<div class="readyStamp"><div class="chef">👨‍🍳</div><div><small>ҚҰЛЖА</small><b>ДАЙЫН</b><span>Тағы келіп тұрыңыз!</span></div></div>`:''}
+<div class="readyStamp"><div class="chef"><span class="ringBell">🔔</span></div><div><small>ҚҰЛЖА</small><b>ДАЙЫН</b><span>Тағы келіп тұрыңыз!</span></div></div>`:''}
 </div>`;}
 function pastOrderHTML(o){let cancelled=o.status==='cancelled';let isTake=o.place==='Алып кету';let tableNum=(o.place.match(/\d+/)||[''])[0];
 return `<div class="pastCard ${cancelled?'cancelled':''}">
@@ -451,11 +526,11 @@ let groups=[['🔴','Жаңа','waiting'],['🟢','Дайындалуда','cook
 document.getElementById('managerGroups').innerHTML=current.length?groups.map(([dot,title,st])=>{
 let list=current.filter(o=>o.status===st).slice().reverse();
 return `<div class="groupTitle">${dot} ${title} <span class="countPill">${list.length}</span></div>`+list.map(managerOrderHTML).join('');}).join('')
-:'<p class="managerNote">Әзірге тапсырыс жоқ. Үстел экранынан бірінші тапсырысты беріп көріңіз.</p>';
+:'<p class="managerNote">Әзірге тапсырыс жоқ.</p>';
 let pastToday=archived.filter(isToday);
 document.getElementById('pastSummary').textContent='бүгін '+pastToday.length+' тапсырыс · '+fmt(pastToday.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+o.sum,0))+' тг';
 document.getElementById('archiveList').innerHTML=archived.length?archived.slice().reverse().map(pastOrderHTML).join('')
-:'<p class="managerNote">Архив әзірге бос. Дайын тапсырысты клиентке берген соң «Қазіргі тапсырыстардан» «Берілді · архивке жіберу» деп осында өткізесіз.</p>';
+:'<p class="managerNote">Архив әзірге бос.</p>';
 let total=today.reduce((s,o)=>s+o.sum,0);
 let kaspi=today.filter(o=>o.pay==='Kaspi QR'),card=today.filter(o=>o.pay==='Карта');
 let here=today.filter(o=>o.place!=='Алып кету'),take=today.filter(o=>o.place==='Алып кету');
@@ -477,12 +552,12 @@ document.getElementById('cashPanel').innerHTML=`
 <div class="byFood"><h3>Тағамдар бойынша</h3>
 ${byList.length?byList.map(f=>`<div class="byRow"><span class="byCode mono">${f.code}</span><span>${f.name}</span><span class="qty">×${f.qty}</span><span class="sum">${fmt(f.sum)} тг</span></div>`).join(''):'<p class="cashNote">Бүгін тапсырыс жоқ</p>'}
 </div>
-<p class="cashNote">Бүгін төленген тапсырыстардың бәрі қосылады — дайындалып жатқаны да, дайын болғаны да. Болдырылғандар кірмейді.</p>
+<p class="cashNote">Бүгін төленген тапсырыстардың бәрі қосылады. Болдырылғандар кірмейді.</p>
 ${lastReportToday?`<p class="cashNote">Жабылған есеп: ${lastReportToday.count} тапсырыс · Kaspi ${fmt(lastReportToday.kaspi)} тг · карта ${fmt(lastReportToday.card)} тг · жабылды ${hhmm(lastReportToday.date)}</p>`:''}
-${afterClose.length?`<p class="cashNote" style="color:var(--red)">⚠️ Жабылғаннан кейін тағы ${afterClose.length} тапсырыс түсті (${fmt(afterClose.reduce((s,o)=>s+o.sum,0))} тг). Кешке кассаны қайта жабыңыз.</p>`:''}
+${afterClose.length?`<p class="cashNote" style="color:var(--red)">⚠️ Жабылғаннан кейін тағы ${afterClose.length} тапсырыс түсті (${fmt(afterClose.reduce((s,o)=>s+o.sum,0))} тг).</p>`:''}
 <hr style="border:none;border-top:2px dashed var(--line)">
 <button class="closeBtn" onclick="closeCashier()">🧾 ${lastReportToday?'Кассаны қайта жабу':'Кешкі кассаны жабу'} &nbsp;<span>· ${fmt(total)} тг</span></button>
-<p class="closeHint">Жұмыс уақыты аяқталғанда, кешке бір рет басасыз. Жабылған есеп төмендегі «Есеп сақтау» бөліміне түседі.</p>`;
+<p class="closeHint">Жұмыс уақыты аяқталғанда, кешке бір рет басасыз.</p>`;
 if(!reports.length){
 document.getElementById('reportsList').innerHTML='<div class="emptyReport">Әзірге сақталған есеп жоқ.<br>Кешке кассаны жапқанда есеп осында түседі.</div>';
 }else{
@@ -492,7 +567,7 @@ document.getElementById('reportsList').innerHTML=Object.values(byMonth).reverse(
 let sum=g.list.reduce((s,r)=>s+r.total,0),kas=g.list.reduce((s,r)=>s+r.kaspi,0),pinned=g.list.filter(r=>r.saved).length;
 let isCurrent=g.month===now.getMonth()&&g.year===now.getFullYear();
 return `<details class="monthBox" ${isCurrent?'open':''}><summary>📅 ${MONTHS[g.month]} ${g.year} · ${g.list.length} күн · ${fmt(sum)} тг</summary>
-<p style="margin:10px 0">Айлық ішінде: Kaspi ${fmt(kas)} тг · карта ${fmt(sum-kas)} тг · тұрғаны ${pinned}. Күнделік есептер жиналып тұр — көру үшін айды басыңыз.</p>
+<p style="margin:10px 0">Айлық ішінде: Kaspi ${fmt(kas)} тг · карта ${fmt(sum-kas)} тг · тұрғаны ${pinned}.</p>
 ${g.list.slice().reverse().map(r=>{let d=new Date(r.date);return `<div class="reportCard" style="background:#fff">${r.saved?'📌 ТҰР · ':''}<b style="font-size:17px">${d.getDate()} ${MONTHS[d.getMonth()]}, ${DAYS[d.getDay()]}${d.getDate()===now.getDate()&&isCurrent?' · бүгін':''}</b><br>
 Барлығы: <b>${fmt(r.total)} тг</b> · Kaspi: ${fmt(r.kaspi)} тг · Карта: ${fmt(r.card)} тг · ${r.count} тапсырыс · жабылды ${hhmm(r.date)}<br><br>
 <button class="btn3d" onclick="toggleSave(${r.id})">${r.saved?'📌 Тұрып тұр · белгіні алу':'📌 Керек · тұрсын'}</button>
@@ -505,15 +580,15 @@ let today=orders.filter(o=>isToday(o)&&o.status!=='cancelled'&&!o.closed);
 if(!today.length){alert('Жабатын тапсырыс жоқ');return;}
 let active=today.filter(o=>!o.archived).length;
 let msg='Кассаны жабасыз ба? Бүгінгі есеп: '+fmt(today.reduce((s,o)=>s+o.sum,0))+' тг, '+today.length+' тапсырыс.';
-if(active)msg+='\n\nНазар аударыңыз: әлі аяқталмаған '+active+' тапсырыс бар (жаңа / пісіп жатыр / дайын, архивке өтпеген). Олардың ақшасы кассаға кіреді, бірақ өздері архивте жоқ.';
+if(active)msg+='\n\nНазар аударыңыз: әлі аяқталмаған '+active+' тапсырыс бар.';
 if(!confirm(msg))return;
 reports.push({id:Date.now(),date:new Date().toISOString(),total:today.reduce((s,o)=>s+o.sum,0),kaspi:today.filter(o=>o.pay==='Kaspi QR').reduce((s,o)=>s+o.sum,0),card:today.filter(o=>o.pay==='Карта').reduce((s,o)=>s+o.sum,0),count:today.length,saved:false});
 today.forEach(o=>o.closed=true);await save();renderAll();alert('✅ Касса жабылды! Есеп сақталды.');}
 async function toggleSave(id){await loadData();let r=reports.find(x=>x.id===id);r.saved=!r.saved;await save();renderAll();}
-async function deleteReport(id){if(confirm('Бұл есеп өшіріледі, айлық қосындыдан да кетеді. Өшіресіз бе?')){await loadData();reports=reports.filter(r=>r.id!==id);await save();renderAll();}}
+async function deleteReport(id){if(confirm('Бұл есеп өшіріледі. Өшіресіз бе?')){await loadData();reports=reports.filter(r=>r.id!==id);await save();renderAll();}}
 function shrinkPhoto(file,cb){let img=new Image();img.onload=()=>{let c=document.createElement('canvas');let s=Math.min(1,700/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.7));};img.src=URL.createObjectURL(file);}
 function previewPhoto(e){let file=e.target.files[0];if(!file)return;
-if(file.size>8*1024*1024){alert('Фото 8 МБ-тан үлкен. Кішірек фото таңдаңыз.');return;}
+if(file.size>8*1024*1024){alert('Фото 8 МБ-тан үлкен.');return;}
 shrinkPhoto(file,data=>{newPhotoData=data;let p=document.getElementById('photoPreview');p.src=data;p.style.display='block';document.getElementById('photoHint').innerHTML='<b>Фото таңдалды · ауыстыру үшін басыңыз</b>';});}
 function nextCode(){return foods.length?Math.max(...foods.map(f=>f.code))+1:59;}
 async function addFood(){await loadData();
@@ -521,34 +596,35 @@ let code=+document.getElementById('newCode').value||nextCode();
 let name=document.getElementById('newName').value.trim();
 let price=+document.getElementById('newPrice').value;
 let time=+document.getElementById('newTime').value;
-if(foods.some(f=>f.code===code)){alert(code+'-код мәзірде бар. Басқа код таңдаңыз.');return;}
+if(foods.some(f=>f.code===code)){alert(code+'-код мәзірде бар.');return;}
 if(!name){alert('Тағамның атын жазыңыз.');return;}
-if(!price){alert('Бағасын жазыңыз, мысалы 1800.');return;}
-if(!time){alert('Дайындау уақытын минутпен жазыңыз, мысалы 15.');return;}
+if(!price){alert('Бағасын жазыңыз.');return;}
+if(!time){alert('Дайындау уақытын жазыңыз.');return;}
 let f={code:code,name:name,desc:document.getElementById('newDesc').value.trim(),price:price,time:time,cat:document.getElementById('newCat').value,photo:newPhotoData};
 added=added.filter(a=>a.code!==f.code);added.push(f);rebuildFoods();newPhotoData='';
 document.getElementById('photoPreview').style.display='none';
-await save();renderAll();alert('✅ '+f.code+' · '+f.name+(f.photo?' фотосымен':'')+' мәзірге қосылды. Енді клиент те көріп, тапсырыс бере алады.');}
+await save();renderAll();alert('✅ '+f.code+' · '+f.name+' мәзірге қосылды.');}
 async function deleteFood(code){let f=foods.find(x=>x.code===code);if(confirm((f?f.name:'Тағам')+' мәзірден алынады. Өшіресіз бе?')){await loadData();added=added.filter(a=>a.code!==code);added.push({code:code,removed:true});rebuildFoods();await save();renderAll();}}
 function addExistPhoto(code){existPhotoCode=code;document.getElementById('existPhotoInput').click();}
 function existPhotoChosen(e){let file=e.target.files[0];if(!file)return;
-if(file.size>8*1024*1024){alert('Фото 8 МБ-тан үлкен. Кішірек фото таңдаңыз.');return;}
+if(file.size>8*1024*1024){alert('Фото 8 МБ-тан үлкен.');return;}
 shrinkPhoto(file,async data=>{await loadData();let exist=added.find(a=>a.code===existPhotoCode&&!a.removed&&!a.photoOverride);
 if(exist){exist.photo=data;}else{added=added.filter(a=>!(a.code===existPhotoCode&&a.photoOverride));added.push({code:existPhotoCode,photoOverride:data});}
-rebuildFoods();await save();renderAll();
-let f=foods.find(x=>x.code===existPhotoCode);alert('✅ '+(f?f.code+' · '+f.name:'')+' фотосы қосылды. Мәзірде көрініп тұр.');});}
+rebuildFoods();await save();renderAll();alert('✅ Фото қосылды.');});}
 function renderAdded(){
-document.getElementById('codesText').textContent='Мәзірде әлі жоқ тағамды осында жазып, фотосын қосыңыз. Қосылған тағам фотосымен мәзір бетіне шығады, клиент оны көріп тапсырыс бере алады. Қазір мәзірде: '+foods.map(f=>f.code).join(', ')+'.';
+document.getElementById('codesText').textContent='Қазір мәзірде: '+foods.map(f=>f.code).join(', ')+'.';
 document.getElementById('codeHint').textContent='Бос қалдырсаңыз — '+nextCode()+' болады';
 document.getElementById('addedList').innerHTML=foods.map(f=>`
 <div class="existCard"><div class="existTop"><div class="chefIcon">👨‍🍳</div><span class="codePill">${f.code}</span>
 <div style="flex:1;min-width:0"><h3>${f.name}${f.desc?' · <span style="color:var(--muted)">'+f.desc+'</span>':''}</h3></div>
 <div class="existPrice">${fmt(f.price)} тг · ${f.time} мин</div></div>
 <div class="existBtns"><button class="photoBtn" onclick="addExistPhoto(${f.code})">📷 Фото қосу</button><button class="removeBtn" onclick="deleteFood(${f.code})">🗑️ Алу</button></div></div>`).join('');}
-function clearMy(){myOrderId=null;localStorage.removeItem('qulja_my');renderMy();}
-function renderMy(){let o=orders.find(x=>x.id===myOrderId);let box=document.getElementById('myOrder');
-if(!o){box.style.display='none';return;}
+function clearMy(id){try{speechSynthesis.cancel();}catch(e){}myOrderIds=myOrderIds.filter(x=>x!==id);localStorage.setItem('qulja_mine',JSON.stringify(myOrderIds));renderMy();}
+function renderMy(){let box=document.getElementById('myOrder');
+let mine=myOrderIds.map(id=>orders.find(x=>x.id===id)).filter(Boolean);
+if(!mine.length){box.style.display='none';box.innerHTML='';return;}
 box.style.display='block';
+box.innerHTML='<h2>Менің тапсырыстарым · '+mine.length+'</h2>'+mine.map(o=>{
 let isTake=o.place==='Алып кету';let q=queuePos(o);let mins=Math.max(...o.items.map(i=>i.time));
 let title=isTake?'Алып кету (үстел жоқ) · алу №'+(o.takeNo||orderNo(o)):o.place.replace('Үстел №','')+'-үстел · тапсырыс №'+orderNo(o);
 let body='';
@@ -556,24 +632,30 @@ if(o.status==='waiting'){
 body=`<div class="queueBig">${q>0?'Кезекте '+q+'-орын'+(q===1?' · ең алдымен':''):'Кезектен шықты'}</div>
 <div class="timer">00:00 · күтілуде</div>
 <p style="font-size:17px;font-weight:700">Қабылдауды күту</p>
-<p style="color:var(--muted);font-weight:600;line-height:1.5;font-size:15px">Тапсырыс аспазға кетті, бірақ әлі қабылданған жоқ. Аспаз «Қабылдадым» басқанда уақыт есебі басталады (шамамен ${mins} мин). Оған дейін күте тұрыңыз.</p>`;
+<p style="color:var(--muted);font-weight:600;line-height:1.5;font-size:15px">Аспаз қоңырауды басып қабылдағанда уақыт есебі басталады (шамамен ${mins} мин).</p>`;
 }else if(o.status==='cooking'){
 let left=o.readyAt-Date.now();
 body=`<div class="queueBig">${q>0?'Кезекте '+q+'-орын':'Кезектен шықты'}</div>
 <div class="timer">${left<=0?'уақыты келді':timeLeft(o)+' қалды'}</div>
 <p style="font-size:17px;font-weight:700">Қабылданды</p>
-${o.etaOffsetMin?`<p style="font-weight:700;color:var(--deep)">${o.etaOffsetMin>0?'Аспаз '+o.etaOffsetMin+' минут қосты':'Аспаз '+Math.abs(o.etaOffsetMin)+' минут шегерді — ертерек дайын болады'}<br>жаңа уақыт: ${hhmm(o.readyAt)}</p>`:''}`;
+${o.etaOffsetMin?`<p style="font-weight:700;color:var(--deep)">${o.etaOffsetMin>0?'Аспаз '+o.etaOffsetMin+' минут қосты':'Аспаз '+Math.abs(o.etaOffsetMin)+' минут шегерді'}<br>жаңа уақыт: ${hhmm(o.readyAt)}</p>`:''}`;
 }else if(o.status==='ready'){
-body=`<div style="font-size:56px">✅</div><p style="font-size:21px;font-weight:900;color:var(--deep)">${isTake?'Дайын! №'+(o.takeNo||orderNo(o))+' — кассадан алып кетіңіз':'Дайын! Даяшы әкеледі'}</p>`;
+body=`<div class="ringBell" style="font-size:64px">🔔</div>
+<p style="font-size:24px;font-weight:900;color:var(--deep)">ДАЙЫН!</p>
+<p style="font-size:17px;font-weight:800">${isTake?'№'+(o.takeNo||orderNo(o))+' — кассадан алып кетіңіз':'Даяшы әкеледі'}</p>
+<button class="btn3d green" style="font-size:18px;padding:16px 22px;margin-top:10px" onclick="clearMy(${o.id})">🔔 Қоңырауды өшіру · Қабылдап алдым ✓</button>`;
 }else if(o.status==='cancelled'){
 body=`<div style="font-size:56px">❌</div><p style="font-size:20px;font-weight:900;color:var(--red)">Тапсырыс болдырылмады</p>`;
 }
-box.innerHTML=`<h2 style="margin:0 0 6px;font-size:22px">Күту экраны</h2>
+return `<div class="panel waitScreen" style="display:block">
+<h2 style="margin:0 0 6px;font-size:22px">Күту экраны</h2>
 <p style="font-weight:800;font-size:16px">${title}</p>
 <p><span class="paidBadge">✓ Төленді · ${o.pay} · ${fmt(o.sum)} тг</span></p>
 ${o.items.map(i=>`<div>${i.code}-${i.spicy} ${i.name} ×${i.qty}</div>`).join('')}
 ${body}
-<button class="btn3d" style="margin-top:16px" onclick="clearMy()">✕ Жабу</button>`;}
+${o.status!=='ready'?`<button class="btn3d" style="margin-top:16px" onclick="clearMy(${o.id})">✕ Жабу</button>`:''}
+</div>`;
+}).join('');}
 function renderAll(){renderTables();renderMenu();renderChef();renderManager();renderAdded();renderMy();}
 renderAll();loadData();
 setInterval(()=>{renderChef();renderMy();if(document.getElementById('managerView').classList.contains('active'))renderManager();},1000);
