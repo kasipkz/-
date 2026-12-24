@@ -7,137 +7,142 @@
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap");
 :root{--paper:#f8f2dd;--card:#fffef8;--ink:#16200c;--muted:#5d6647;--green:#3fae00;--deep:#1c7200;--soft:#d8f2b8;--line:#d8cda6;--red:#ff2400;--amber:#ff9500;--yellow:#ffd60a;--dark:#0a1606}
-*{box-sizing:border-box}body{margin:0;font-family:"Onest",system-ui,sans-serif;color:var(--ink);padding-bottom:130px;background:radial-gradient(640px 320px at 12% -4%,rgba(255,214,10,.38),transparent 62%),radial-gradient(760px 420px at 92% 2%,rgba(63,174,0,.24),transparent 62%),linear-gradient(180deg,#fdf7de,var(--paper) 340px)}
+*{box-sizing:border-box}body{margin:0;font-family:"Onest",system-ui,sans-serif;color:var(--ink);padding-bottom:110px;background:radial-gradient(640px 320px at 12% -4%,rgba(255,214,10,.38),transparent 62%),radial-gradient(760px 420px at 92% 2%,rgba(63,174,0,.24),transparent 62%),linear-gradient(180deg,#fdf7de,var(--paper) 340px)}
 .mono{font-family:"JetBrains Mono",monospace}
 .oyu{height:14px;background:linear-gradient(45deg,transparent 33.333%,var(--deep) 33.333%,var(--deep) 66.667%,transparent 66.667%),linear-gradient(-45deg,transparent 33.333%,var(--deep) 33.333%,var(--deep) 66.667%,transparent 66.667%);background-size:14px 28px;background-position:0 -14px}
 .topbar{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#fffbe9,#f8f2dd);box-shadow:0 14px 26px -14px rgba(60,70,20,.55)}
-.logo{font-size:38px;font-weight:900;color:var(--deep);cursor:pointer;padding:12px 16px 8px;text-shadow:0 1px 0 #2f9e00,0 2px 0 #278500,0 3px 0 #1c7200,0 4px 0 #155a00,0 5px 0 #0f4300,0 8px 12px rgba(15,50,0,.4)}
+.logo{font-size:28px;font-weight:900;color:var(--deep);cursor:pointer;padding:10px 14px 6px;text-shadow:0 1px 0 #2f9e00,0 2px 0 #278500,0 3px 0 #1c7200,0 4px 0 #155a00,0 5px 0 #0f4300,0 8px 12px rgba(15,50,0,.4)}
 #syncStatus{text-align:center;font-size:12px;color:var(--muted);padding:7px;font-weight:700}
-.welcome{margin:16px;border-radius:28px;padding:20px;color:#fff;background:linear-gradient(165deg,#2f9e00,#0e2f05);box-shadow:0 10px 0 rgba(0,0,0,.1),0 34px 44px -20px rgba(18,38,0,.65)}
-.welcome h1{margin:0;font-size:30px;font-weight:900}.welcome p{margin:4px 0 16px;color:#eef3df;font-weight:600}
-.roleCard{border-radius:22px;padding:18px;margin-top:14px;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.welcome{margin:12px;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(165deg,#2f9e00,#0e2f05);box-shadow:0 8px 0 rgba(0,0,0,.1),0 30px 38px -20px rgba(18,38,0,.65)}
+.welcome h1{margin:0;font-size:22px;font-weight:900}.welcome p{margin:4px 0 12px;color:#eef3df;font-weight:600;font-size:15px}
+.roleCard{border-radius:18px;padding:14px 16px;margin-top:10px;cursor:pointer;color:var(--ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 7px 0 rgba(0,0,0,.18)}
 .roleCard.yellow{background:linear-gradient(180deg,#ffe45c,var(--yellow))}.roleCard.orange{background:linear-gradient(180deg,#ffab2e,var(--amber))}
-.roleCard b{font-size:38px;font-weight:900;display:block}.roleCard span{font-size:17px;font-weight:700}
-.addCard{margin:16px;background:var(--card);border:3px dashed var(--deep);border-radius:28px;padding:20px;display:flex;align-items:center;gap:16px;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.07)}
-.addIcon{width:72px;height:72px;flex:0 0 72px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:32px;box-shadow:0 6px 0 #0f4300}
-.addCard h3{margin:0;font-size:27px;font-weight:900}.addCard p{margin:4px 0 0;color:var(--muted);font-weight:600}
-.plusCircle{margin-left:auto;width:64px;height:64px;flex:0 0 64px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:36px;font-weight:900;box-shadow:0 6px 0 #b89a00}
-h2{margin:22px 16px 8px;font-size:36px;font-weight:900}h2.green{color:var(--deep)}
-.menuDesc{margin:0 16px;color:var(--muted);font-size:17px;line-height:1.5;font-weight:600}
-.placeRow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px}
-.placeCard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.07)}
+.roleCard b{font-size:28px;font-weight:900;display:block;text-shadow:0 1px 0 rgba(255,255,255,.65),0 2px 0 rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.2)}
+.roleCard span{font-size:15px;font-weight:700}
+.addCard{margin:12px;background:var(--card);border:3px dashed var(--deep);border-radius:24px;padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.07)}
+.addIcon{width:54px;height:54px;flex:0 0 54px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 5px 0 #0f4300}
+.addCard h3{margin:0;font-size:20px;font-weight:900}.addCard p{margin:4px 0 0;color:var(--muted);font-weight:600;font-size:14px}
+.plusCircle{margin-left:auto;width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:28px;font-weight:900;box-shadow:0 5px 0 #b89a00}
+h2{margin:16px 12px 6px;font-size:26px;font-weight:900}h2.green{color:var(--deep)}
+.menuDesc{margin:0 12px;color:var(--muted);font-size:15px;line-height:1.5;font-weight:600}
+.placeRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px}
+.placeCard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.07)}
 .placeCard.on{background:linear-gradient(165deg,#2f9e00,#0e2f05);color:#fff}
-.placeCard b{font-size:24px;display:block}.placeCard span{color:var(--muted);font-weight:600}.placeCard.on span{color:#d8f2b8}
-.tables{display:flex;align-items:center;gap:10px;margin:0 16px 8px;font-weight:800;font-size:18px;flex-wrap:wrap}
-.tableBtn{width:56px;height:56px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:20px;font-weight:900;font-family:inherit;box-shadow:0 5px 0 rgba(0,0,0,.15);cursor:pointer}
+.placeCard b{font-size:18px;display:block}.placeCard span{color:var(--muted);font-weight:600;font-size:14px}.placeCard.on span{color:#d8f2b8}
+.tables{display:flex;align-items:center;gap:8px;margin:0 12px 6px;font-weight:800;font-size:16px;flex-wrap:wrap}
+.tableBtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:17px;font-weight:900;font-family:inherit;box-shadow:0 4px 0 rgba(0,0,0,.15);cursor:pointer}
 .tableBtn.on{background:var(--deep);color:#fff}
-.food{margin:16px;background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.06),0 34px 40px -20px rgba(18,38,0,.6)}
+.food{margin:12px;background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 7px 0 rgba(0,0,0,.06),0 30px 36px -18px rgba(18,38,0,.6)}
 .foodPhoto{position:relative}.foodPhoto img{width:100%;height:290px;object-fit:cover;display:block;background:#222}
-.codeCircle{position:absolute;top:16px;left:16px;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7ee83a,var(--green));color:#fff;display:grid;place-items:center;font-size:26px;font-weight:900;box-shadow:0 6px 0 var(--deep)}
-.timeBadge{position:absolute;right:16px;bottom:16px;background:rgba(10,10,10,.85);color:#fff;border-radius:99px;padding:7px 16px;font-weight:800;transform:rotate(-3deg)}
-.foodBody{display:flex;align-items:center;gap:12px;padding:18px}.foodBody>div:first-child{flex:1;min-width:0}
-.foodBody h3{margin:0;font-size:27px;font-weight:900}.foodBody p{margin:5px 0 0;color:var(--muted);font-size:17px}
-.price{background:linear-gradient(180deg,#5ed400,var(--green));color:#fff;font-size:22px;font-weight:900;border-radius:14px;padding:10px 14px;white-space:nowrap;transform:rotate(-3deg);box-shadow:0 6px 0 var(--deep)}
-.addBtn{width:68px;height:68px;flex:0 0 68px;border-radius:50%;border:none;background:var(--deep);color:#fff;font-size:38px;font-weight:900;box-shadow:0 7px 0 #0f4300;cursor:pointer}
-.qtyRow{display:flex;align-items:center;gap:10px;padding:0 18px 16px;flex-wrap:wrap}
-.qtyRow>button{width:44px;height:44px;border-radius:50%;border:none;background:var(--deep);color:#fff;font-size:24px;font-weight:900;cursor:pointer}
-.spicy{margin-left:auto;display:flex;gap:6px}.spicy button{border-radius:11px;padding:9px 12px;font-size:13px;background:#fff;border:2px solid var(--line);font-weight:800;font-family:inherit;cursor:pointer}
+.codeCircle{position:absolute;top:12px;left:12px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7ee83a,var(--green));color:#fff;display:grid;place-items:center;font-size:20px;font-weight:900;box-shadow:0 5px 0 var(--deep)}
+.timeBadge{position:absolute;right:12px;bottom:12px;background:rgba(10,10,10,.85);color:#fff;border-radius:99px;padding:5px 12px;font-weight:800;font-size:14px;transform:rotate(-3deg)}
+.foodBody{display:flex;align-items:center;gap:10px;padding:14px}.foodBody>div:first-child{flex:1;min-width:0}
+.foodBody h3{margin:0;font-size:20px;font-weight:900}.foodBody p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.price{background:linear-gradient(180deg,#5ed400,var(--green));color:#fff;font-size:17px;font-weight:900;border-radius:12px;padding:8px 11px;white-space:nowrap;transform:rotate(-3deg);box-shadow:0 5px 0 var(--deep)}
+.addBtn{width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:none;background:var(--deep);color:#fff;font-size:30px;font-weight:900;box-shadow:0 6px 0 #0f4300;cursor:pointer}
+.qtyRow{display:flex;align-items:center;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+.qtyRow>button{width:40px;height:40px;border-radius:50%;border:none;background:var(--deep);color:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.spicy{margin-left:auto;display:flex;gap:6px}.spicy button{border-radius:11px;padding:8px 10px;font-size:13px;background:#fff;border:2px solid var(--line);font-weight:800;font-family:inherit;cursor:pointer}
 .spicy button.onA{background:var(--soft)}.spicy button.onB{background:#ffd9d2}
-.panel{margin:16px;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:17px;box-shadow:0 8px 0 rgba(0,0,0,.06)}
-.field{margin:14px 0}.field label{font-size:18px;font-weight:800}.field input,.field select{width:100%;padding:16px;border:2px solid var(--line);border-radius:16px;font-size:18px;margin-top:7px;background:#fff;font-family:inherit}
-.field small{color:var(--muted);font-weight:600}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.radio{display:flex;gap:8px}.radio button{flex:1;padding:13px;border-radius:13px;border:2px solid var(--line);background:#fff;font-weight:800;font-family:inherit;cursor:pointer}.radio button.on{background:var(--yellow)}
-.btn3d{border:none;border-radius:16px;padding:14px 20px;font-weight:900;font-family:inherit;font-size:17px;background:linear-gradient(180deg,#ffe45c,var(--yellow));box-shadow:0 6px 0 #b89a00;cursor:pointer}
-.btn3d:active{transform:translateY(5px);box-shadow:0 1px 0 #b89a00}
-.btn3d.green{background:linear-gradient(180deg,#5ed400,var(--green));color:#fff;box-shadow:0 6px 0 var(--deep)}
-.btn3d.red{background:linear-gradient(180deg,#ff5a3c,var(--red));color:#fff;box-shadow:0 6px 0 #a81600}
-.orderBar{position:fixed;left:12px;right:12px;bottom:12px;background:var(--dark);color:#fff;border-radius:22px;padding:14px;display:none;justify-content:space-between;align-items:center;z-index:60}
+.panel{margin:12px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 7px 0 rgba(0,0,0,.06)}
+.field{margin:12px 0}.field label{font-size:16px;font-weight:800}.field input,.field select{width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;font-size:16px;margin-top:6px;background:#fff;font-family:inherit}
+.field small{color:var(--muted);font-weight:600}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.radio{display:flex;gap:8px}.radio button{flex:1;padding:12px;border-radius:13px;border:2px solid var(--line);background:#fff;font-weight:800;font-family:inherit;cursor:pointer}.radio button.on{background:var(--yellow)}
+.btn3d{border:none;border-radius:14px;padding:12px 18px;font-weight:900;font-family:inherit;font-size:16px;background:linear-gradient(180deg,#ffe45c,var(--yellow));box-shadow:0 5px 0 #b89a00;cursor:pointer}
+.btn3d:active{transform:translateY(4px);box-shadow:0 1px 0 #b89a00}
+.btn3d.green{background:linear-gradient(180deg,#5ed400,var(--green));color:#fff;box-shadow:0 5px 0 var(--deep)}
+.btn3d.red{background:linear-gradient(180deg,#ff5a3c,var(--red));color:#fff;box-shadow:0 5px 0 #a81600}
+.orderBar{position:fixed;left:12px;right:12px;bottom:12px;background:var(--dark);color:#fff;border-radius:20px;padding:12px;display:none;justify-content:space-between;align-items:center;z-index:60}
 .view{display:none}.view.active{display:block}
-.orderCard{border:2px solid var(--line);border-radius:19px;padding:14px;margin:12px 0;background:#fff}
+.orderCard{border:2px solid var(--line);border-radius:18px;padding:14px;margin:12px;background:#fff}
 .badge{display:inline-block;padding:3px 10px;border-radius:99px;background:#fff3cd;font-weight:800;font-size:12px}
 .badge.ready{background:var(--soft)}.badge.cook{background:#ffd9d2}
-.timer{font-size:44px;font-weight:900;color:var(--deep)}
-.qr{width:190px;height:190px;margin:14px auto;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/38px 38px;border:8px solid #fff;outline:3px solid #111;display:grid;place-items:center;border-radius:14px}
+.timer{font-size:34px;font-weight:900;color:var(--deep)}
+.qr{width:180px;height:180px;margin:14px auto;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/36px 36px;border:8px solid #fff;outline:3px solid #111;display:grid;place-items:center;border-radius:14px}
 .qr span{background:#fff;padding:8px 12px;font-weight:900;border-radius:10px}
-footer{margin:28px 16px;text-align:center;color:var(--muted);font-weight:600;line-height:1.7}
-footer hr{border:none;border-top:2px solid var(--line);margin:20px 0}
-.ownerHero{margin:16px;border-radius:28px;padding:22px;color:#fff;background:linear-gradient(165deg,#2f9e00,#0e2f05)}
-.ownerHero h1{margin:0;font-size:42px;font-weight:900;line-height:1.05}.ownerHero p{color:#eef3df;font-size:18px;font-weight:600}
+footer{margin:20px 12px;text-align:center;color:var(--muted);font-weight:600;line-height:1.6;font-size:13px}
+footer hr{border:none;border-top:2px solid var(--line);margin:16px 0}
+.ownerHero{margin:12px;border-radius:26px;padding:18px;color:#fff;background:linear-gradient(165deg,#2f9e00,#0e2f05)}
+.ownerHero h1{margin:0;font-size:32px;font-weight:900;line-height:1.05}.ownerHero p{color:#eef3df;font-size:16px;font-weight:600}
 .ownerTop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.template{margin:16px;background:var(--card);border:3px dashed var(--deep);border-radius:28px;padding:20px}
-.template h2{margin:0;font-size:32px}.lockBadge{display:inline-block;background:var(--deep);color:#fff;border-radius:99px;padding:8px 16px;font-weight:800;margin:12px 0}
-.template p{color:var(--muted);font-size:18px;line-height:1.55;font-weight:600}
-.photoBox{border:3px dashed var(--deep);border-radius:24px;padding:34px 16px;text-align:center;cursor:pointer}
-.photoBox .ic{font-size:64px;color:var(--deep)}.photoBox b{display:block;font-size:28px;color:var(--deep);margin:8px 0}
-.photoBox span{color:var(--muted);font-size:18px;font-weight:600}.photoBox img{width:100%;height:220px;object-fit:cover;border-radius:18px;display:none}
-.existCard{background:#f3ecd2;border:2px solid var(--line);border-radius:24px;padding:16px;margin:14px 0}
-.existTop{display:flex;gap:12px;align-items:flex-start}
-.chefIcon{width:64px;height:64px;flex:0 0 64px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-size:32px}
+.template{margin:12px;background:var(--card);border:3px dashed var(--deep);border-radius:26px;padding:16px}
+.template h2{margin:0;font-size:24px}.lockBadge{display:inline-block;background:var(--deep);color:#fff;border-radius:99px;padding:7px 14px;font-weight:800;margin:10px 0;font-size:14px}
+.template p{color:var(--muted);font-size:15px;line-height:1.5;font-weight:600}
+.photoBox{border:3px dashed var(--deep);border-radius:22px;padding:28px 14px;text-align:center;cursor:pointer}
+.photoBox .ic{font-size:52px;color:var(--deep)}.photoBox b{display:block;font-size:22px;color:var(--deep);margin:8px 0}
+.photoBox span{color:var(--muted);font-size:15px;font-weight:600}.photoBox img{width:100%;height:200px;object-fit:cover;border-radius:16px;display:none}
+.existCard{background:#f3ecd2;border:2px solid var(--line);border-radius:22px;padding:14px;margin:12px 0}
+.existTop{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.chefIcon{width:48px;height:48px;flex:0 0 48px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:24px}
 .codePill{background:var(--soft);color:var(--deep);border-radius:10px;padding:4px 10px;font-weight:900}
-.existTop h3{margin:0 0 4px;font-size:20px}.existPrice{margin-left:auto;font-weight:900;white-space:nowrap}
-.existBtns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.photoBtn{border:3px solid var(--deep);background:#fff;color:var(--deep);border-radius:99px;padding:11px 18px;font-weight:900;font-family:inherit;cursor:pointer}
-.removeBtn{border:2px solid var(--line);background:#fff;color:var(--red);border-radius:99px;padding:11px 18px;font-weight:900;font-family:inherit;cursor:pointer}
-.darkHero{margin:16px;border-radius:34px;padding:24px;color:#fff;background:linear-gradient(165deg,#1d2f12,#060d02);box-shadow:0 10px 0 rgba(0,0,0,.12)}
-.darkHero h1{margin:0;font-size:44px;font-weight:900;line-height:1.05}
-.cashRow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:18px 0}
-.cashRow .date{color:#c8d4ab;font-size:18px;font-weight:700}.cashLabel{color:#a9b48d;font-weight:800;letter-spacing:1px;text-align:right}
-.cashSum{color:var(--yellow);font-size:36px;font-weight:900;white-space:nowrap}
-.backPill{border:none;background:rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:12px 22px;font-weight:800;font-family:inherit;font-size:17px;cursor:pointer}
-.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
-.statCard{background:#12240a;border:1px solid #2c421c;border-radius:22px;padding:16px}
-.statCard small{color:#a9b48d;font-weight:800;letter-spacing:1px}.statCard b{display:block;font-size:44px;font-weight:900}
-.dot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px}
-.managerTabs{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.1);border-radius:99px;padding:6px;margin-top:18px}
-.managerTabs button{border:none;background:transparent;color:#c8d4ab;border-radius:99px;padding:14px 8px;font-weight:900;font-family:inherit;font-size:17px;cursor:pointer;line-height:1.25}
-.managerTabs button.on{background:var(--yellow);color:#231a05;box-shadow:0 5px 0 #b89a00}
-.codeChips{margin:16px;display:flex;flex-wrap:wrap;gap:10px}
-.codeChip{background:#fffef8;border:2px solid var(--line);border-radius:99px;padding:9px 16px;font-weight:700}
-.managerNote{margin:16px;color:var(--muted);font-size:18px;line-height:1.55;font-weight:600}
-.groupTitle{margin:24px 16px 6px;font-size:24px;font-weight:900;display:flex;gap:10px;align-items:center}
-.countPill{background:#fff;border:2px solid var(--line);border-radius:99px;padding:2px 14px;font-size:17px}
-.mOrder{margin:16px;background:linear-gradient(180deg,#fff,#f0f0ea);border:2px solid #9a9a92;border-radius:28px;padding:20px;box-shadow:0 8px 0 rgba(0,0,0,.08)}
-.mOrderTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mOrderTop b{font-size:28px;font-weight:900}
-.paidBadge{background:var(--soft);color:var(--deep);border-radius:99px;padding:6px 14px;font-weight:800}
-.queueBadge{background:var(--soft);color:var(--deep);border-radius:10px;padding:5px 12px;font-weight:800;display:inline-block;margin-top:12px}
-.mOrderMeta{color:var(--muted);font-weight:700;font-size:18px}.mOrderSum{float:right;font-size:24px;font-weight:900}
-.mItem{display:flex;align-items:center;gap:14px;margin-top:14px;font-size:20px}
-.mItemCode{background:var(--soft);color:var(--deep);border-radius:10px;padding:5px 12px;font-weight:900}.mItemQty{margin-left:auto;font-weight:900}
-.archiveBtn{width:100%;border:none;background:linear-gradient(180deg,#8a8a82,#6f6f6a);color:#fff;border-radius:99px;padding:17px;font-weight:900;font-family:inherit;font-size:19px;margin-top:16px;box-shadow:0 6px 0 #4a4a45;cursor:pointer}
-.readyStamp{margin:22px auto 4px;max-width:430px;background:var(--yellow);border:3px solid #8a6d00;border-radius:22px;padding:16px 20px;display:flex;align-items:center;gap:16px;transform:rotate(-4deg);box-shadow:0 8px 0 #8a6d00;outline:3px dashed rgba(138,109,0,.6);outline-offset:-10px}
-.readyStamp .chef{width:74px;height:74px;flex:0 0 74px;border-radius:50%;background:#231a05;color:var(--yellow);display:grid;place-items:center;font-size:36px}
-.readyStamp small{font-weight:900;letter-spacing:2px}.readyStamp b{display:block;font-size:38px;font-weight:900;line-height:1}.readyStamp span{font-weight:800;font-size:18px}
-.pastCard{margin:16px;border:2px solid #6f6f6a;border-radius:28px;padding:20px;background:linear-gradient(180deg,#f4f4ef,#e9e9e4)}
+.existTop>div[style]{flex:1 1 170px!important;min-width:170px!important}
+.existTop h3{margin:0 0 4px;font-size:16px;word-break:normal;overflow-wrap:break-word}
+.existPrice{width:100%;font-weight:900;font-size:15px}
+.existBtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.photoBtn{border:3px solid var(--deep);background:#fff;color:var(--deep);border-radius:99px;padding:9px 14px;font-weight:900;font-family:inherit;font-size:14px;cursor:pointer}
+.removeBtn{border:2px solid var(--line);background:#fff;color:var(--red);border-radius:99px;padding:9px 14px;font-weight:900;font-family:inherit;font-size:14px;cursor:pointer}
+.darkHero{margin:12px;border-radius:32px;padding:20px;color:#fff;background:linear-gradient(165deg,#1d2f12,#060d02);box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.darkHero h1{margin:0;font-size:34px;font-weight:900;line-height:1.05}
+#chefView .darkHero{margin:0;border-radius:0;padding:20px 16px 28px;box-shadow:none}
+.cashRow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:14px 0}
+.cashRow .date{color:#c8d4ab;font-size:15px;font-weight:700}.cashLabel{color:#a9b48d;font-weight:800;letter-spacing:1px;text-align:right;font-size:13px}
+.cashSum{color:var(--yellow);font-size:27px;font-weight:900;white-space:nowrap}
+.backPill{border:none;background:rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:10px 18px;font-weight:800;font-family:inherit;font-size:15px;cursor:pointer}
+.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.statCard{background:#12240a;border:1px solid #2c421c;border-radius:18px;padding:12px 14px}
+.statCard small{color:#a9b48d;font-weight:800;letter-spacing:1px;font-size:13px}.statCard b{display:block;font-size:30px;font-weight:900}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px}
+.managerTabs{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.1);border-radius:99px;padding:5px;margin-top:14px}
+.managerTabs button{border:none;background:transparent;color:#c8d4ab;border-radius:99px;padding:11px 6px;font-weight:900;font-family:inherit;font-size:15px;cursor:pointer;line-height:1.25}
+.managerTabs button.on{background:var(--yellow);color:#231a05;box-shadow:0 4px 0 #b89a00}
+.codeChips{margin:12px;display:flex;flex-wrap:wrap;gap:8px}
+.codeChip{background:#fffef8;border:2px solid var(--line);border-radius:99px;padding:7px 12px;font-weight:700;font-size:14px}
+.managerNote{margin:12px;color:var(--muted);font-size:15px;line-height:1.5;font-weight:600}
+.groupTitle{margin:18px 12px 4px;font-size:19px;font-weight:900;display:flex;gap:8px;align-items:center}
+.countPill{background:#fff;border:2px solid var(--line);border-radius:99px;padding:2px 12px;font-size:15px}
+.mOrder{margin:12px;background:linear-gradient(180deg,#fff,#f0f0ea);border:2px solid #9a9a92;border-radius:24px;padding:16px;box-shadow:0 7px 0 rgba(0,0,0,.08)}
+.mOrderTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mOrderTop b{font-size:21px;font-weight:900}
+.paidBadge{background:var(--soft);color:var(--deep);border-radius:99px;padding:5px 11px;font-weight:800;font-size:14px}
+.queueBadge{background:var(--soft);color:var(--deep);border-radius:10px;padding:5px 11px;font-weight:800;display:inline-block;margin-top:10px;font-size:14px}
+.mOrderMeta{color:var(--muted);font-weight:700;font-size:15px}.mOrderSum{float:right;font-size:19px;font-weight:900}
+.mItem{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:16px}
+.mItemCode{background:var(--soft);color:var(--deep);border-radius:9px;padding:4px 10px;font-weight:900}.mItemQty{margin-left:auto;font-weight:900}
+.archiveBtn{width:100%;border:none;background:linear-gradient(180deg,#8a8a82,#6f6f6a);color:#fff;border-radius:99px;padding:14px;font-weight:900;font-family:inherit;font-size:16px;margin-top:14px;box-shadow:0 5px 0 #4a4a45;cursor:pointer}
+.readyStamp{margin:18px auto 4px;max-width:340px;background:var(--yellow);border:3px solid #8a6d00;border-radius:20px;padding:12px 16px;display:flex;align-items:center;gap:12px;transform:rotate(-4deg);box-shadow:0 7px 0 #8a6d00;outline:3px dashed rgba(138,109,0,.6);outline-offset:-9px}
+.readyStamp .chef{width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:#231a05;color:var(--yellow);display:grid;place-items:center;font-size:28px}
+.readyStamp small{font-weight:900;letter-spacing:2px}.readyStamp b{display:block;font-size:28px;font-weight:900;line-height:1}.readyStamp span{font-weight:800;font-size:15px}
+.pastCard{margin:12px;border:2px solid #6f6f6a;border-radius:24px;padding:16px;background:linear-gradient(180deg,#f4f4ef,#e9e9e4)}
 .pastCard.cancelled{background:#fdf0ee;border-color:#e8b4ac}
-.pastTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.pastIcon{width:58px;height:58px;flex:0 0 58px;border-radius:50%;background:#6f6f6a;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:900}
-.pastCard.cancelled .pastIcon{background:var(--red)}.pastTop b{font-size:26px;font-weight:900}
-.archBadge{background:#6f6f6a;color:#fff;border-radius:99px;padding:6px 16px;font-weight:900}
-.cancelBadge{background:var(--red);color:#fff;border-radius:99px;padding:6px 16px;font-weight:900}
-.pastSum{margin-left:auto;font-size:26px;font-weight:900}.pastItems{color:var(--deep);font-size:21px;font-weight:800;margin-top:14px;line-height:1.5}
-.pastMeta{color:var(--muted);font-weight:700;font-size:18px;margin-top:8px}
-.cashPanel{margin:16px;background:var(--card);border:3px solid var(--deep);border-radius:30px;padding:22px}
-.cashPanel h2{margin:0;font-size:34px}.cashDate{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:19px;margin:12px 0;flex-wrap:wrap}
-.cashBig{color:var(--deep);font-size:58px;font-weight:900;line-height:1}.cashSub{color:var(--muted);font-size:21px;font-weight:700;margin:10px 0 18px}
-.cashGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cashBox{background:#f6efda;border-radius:22px;padding:18px}
-.cashBox small{color:var(--muted);font-weight:800;font-size:19px}.cashBox b{display:block;font-size:32px;font-weight:900;margin:6px 0 2px}.cashBox span{color:var(--muted);font-weight:700;font-size:18px}
-.byFood{margin-top:24px}.byFood h3{font-size:28px;margin:0 0 8px}
-.byRow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:2px dashed var(--line);font-size:21px}
-.byCode{background:var(--soft);color:var(--deep);border-radius:10px;padding:5px 12px;font-weight:900}
+.pastTop{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pastIcon{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:#6f6f6a;color:#fff;display:grid;place-items:center;font-size:21px;font-weight:900}
+.pastCard.cancelled .pastIcon{background:var(--red)}.pastTop b{font-size:17px;font-weight:900}
+.archBadge{background:#6f6f6a;color:#fff;border-radius:99px;padding:5px 12px;font-weight:900;font-size:12px}
+.cancelBadge{background:var(--red);color:#fff;border-radius:99px;padding:5px 12px;font-weight:900;font-size:12px}
+.pastSum{margin-left:auto;font-size:17px;font-weight:900}.pastItems{color:var(--deep);font-size:16px;font-weight:800;margin-top:10px;line-height:1.5}
+.pastMeta{color:var(--muted);font-weight:700;font-size:13px;margin-top:6px}
+.cashPanel{margin:12px;background:var(--card);border:3px solid var(--deep);border-radius:26px;padding:18px}
+.cashPanel h2{margin:0;font-size:24px;line-height:1.25}
+.cashDate{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:15px;margin:10px 0;flex-wrap:wrap}
+.cashBig{color:var(--deep);font-size:38px;font-weight:900;line-height:1}.cashSub{color:var(--muted);font-size:16px;font-weight:700;margin:8px 0 14px}
+.cashGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cashBox{background:#f6efda;border-radius:18px;padding:14px}
+.cashBox small{color:var(--muted);font-weight:800;font-size:15px}.cashBox b{display:block;font-size:21px;font-weight:900;margin:5px 0 2px}.cashBox span{color:var(--muted);font-weight:700;font-size:14px}
+.byFood{margin-top:18px}.byFood h3{font-size:20px;margin:0 0 6px}
+.byRow{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:2px dashed var(--line);font-size:16px}
+.byCode{background:var(--soft);color:var(--deep);border-radius:9px;padding:4px 9px;font-weight:900;font-size:14px}
 .byRow .qty{margin-left:auto;color:var(--muted);font-weight:800}.byRow .sum{font-weight:900}
-.cashNote{color:var(--muted);font-size:19px;line-height:1.55;font-weight:600;margin:18px 0}
-.closeBtn{width:100%;border:none;background:var(--dark);color:#fff;border-radius:24px;padding:22px;font-weight:900;font-family:inherit;font-size:27px;box-shadow:0 8px 0 #000;cursor:pointer}
-.closeBtn span{color:var(--yellow)}.closeHint{text-align:center;color:var(--muted);font-size:19px;font-weight:600;line-height:1.5;margin:16px 0 0}
-.reportPanel{margin:16px;background:var(--card);border:3px solid var(--ink);border-radius:30px;padding:22px}
-.reportPanel h2{margin:0;font-size:36px}.reportPanel p{color:var(--muted);font-size:20px;line-height:1.55;font-weight:600}
-.emptyReport{border:3px dashed var(--line);border-radius:24px;padding:30px 18px;text-align:center;color:var(--muted);font-size:22px;font-weight:800;line-height:1.5}
-.reportCard{background:#f6efda;border-radius:22px;padding:18px;margin:14px 0}
-.chefEmpty{text-align:center;padding:50px 10px 30px}.chefEmpty .hat{font-size:110px;opacity:.45}
-.chefEmpty h2{margin:10px 0;color:#fff;font-size:38px}.chefEmpty p{color:#c8d4ab;font-size:20px;font-weight:600}
-.payScreen{text-align:center}.payScreen h2{margin:0;font-size:32px}
-.waitScreen{text-align:center}.queueBig{font-size:26px;font-weight:900;color:var(--deep)}
-details.monthBox{background:#f6efda;border-radius:22px;padding:16px;margin:14px 0}
-details.monthBox summary{font-size:22px;font-weight:900;cursor:pointer}
+.cashNote{color:var(--muted);font-size:15px;line-height:1.5;font-weight:600;margin:14px 0}
+.closeBtn{width:100%;border:none;background:var(--dark);color:#fff;border-radius:20px;padding:18px;font-weight:900;font-family:inherit;font-size:20px;box-shadow:0 7px 0 #000;cursor:pointer;line-height:1.3}
+.closeBtn span{color:var(--yellow)}.closeHint{text-align:center;color:var(--muted);font-size:15px;font-weight:600;line-height:1.5;margin:14px 0 0}
+.reportPanel{margin:12px;background:var(--card);border:3px solid var(--ink);border-radius:26px;padding:18px}
+.reportPanel h2{margin:0;font-size:24px}.reportPanel p{color:var(--muted);font-size:15px;line-height:1.5;font-weight:600}
+.emptyReport{border:3px dashed var(--line);border-radius:20px;padding:24px 14px;text-align:center;color:var(--muted);font-size:16px;font-weight:800;line-height:1.5}
+.reportCard{background:#f6efda;border-radius:20px;padding:16px;margin:12px 0}
+.chefEmpty{text-align:center;padding:52px 8px 12px}
+.chefEmpty svg{width:92px;height:92px;opacity:.55}
+.chefEmpty h2{margin:12px 0 6px;color:#fff;font-size:28px}.chefEmpty p{color:#c8d4ab;font-size:16px;font-weight:600;line-height:1.5;margin:0}
+.payScreen,.waitScreen{text-align:center}.queueBig{font-size:21px;font-weight:900;color:var(--deep)}
+details.monthBox{background:#f6efda;border-radius:20px;padding:14px;margin:12px 0}
+details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
@@ -152,18 +157,18 @@ details.monthBox summary{font-size:22px;font-weight:900;cursor:pointer}
 <h2>Мәзір</h2>
 <p class="menuDesc">Тапсырыс беріп, алдын ала төлейсіз. Аспаз «Қабылдадым» батырмасын басқанда ғана уақыт есебі басталады. Лагман, екінші тағамдар мен салаттардың фотосы кафе мәзірінің беттерінен алынды.</p>
 <div class="placeRow">
-<div class="placeCard on" id="placeTableCard" onclick="setPlace('table')"><span style="font-size:34px">🍴</span><b>Осында жеу ✓</b><span>Үстелге әкеледі</span></div>
-<div class="placeCard" id="placeTakeCard" onclick="setPlace('take')"><span style="font-size:34px">🛍️</span><b>Алып кету</b><span>Үйге алып кетесіз</span></div>
+<div class="placeCard on" id="placeTableCard" onclick="setPlace('table')"><span style="font-size:28px">🍴</span><b>Осында жеу ✓</b><span>Үстелге әкеледі</span></div>
+<div class="placeCard" id="placeTakeCard" onclick="setPlace('take')"><span style="font-size:28px">🛍️</span><b>Алып кету</b><span>Үйге алып кетесіз</span></div>
 </div>
 <div class="tables" id="tablesRow">Үстел: <span id="tableBtns"></span></div>
 <p class="menuDesc" id="takeNote" style="display:none">Алып кетуде үстел таңдалмайды. Төлеген соң алу нөмірі және кезекте нешінші орында тұрғаныңыз көрсетіледі.</p>
 <div id="menuList"></div>
 <div class="panel" id="checkout" style="display:none">
-<h2 style="margin:0 0 8px;font-size:28px">🧾 Тапсырыс</h2><div id="cartList"></div>
-<p style="color:var(--muted);font-weight:600">Төлемнен кейін тапсырыс аспазға кетеді. Уақыт есебі аспаз «Қабылдадым» басқанда басталады.</p>
+<h2 style="margin:0 0 8px;font-size:22px">🧾 Тапсырыс</h2><div id="cartList"></div>
+<p style="color:var(--muted);font-weight:600;font-size:14px">Төлемнен кейін тапсырыс аспазға кетеді. Уақыт есебі аспаз «Қабылдадым» басқанда басталады.</p>
 <div class="field"><label>Алдын ала төлем</label>
 <div class="radio"><button id="payKaspi" class="on" onclick="setPay('Kaspi QR')">Kaspi QR</button><button id="payCard" onclick="setPay('Карта')">💳 Карта</button></div></div>
-<button class="btn3d green" style="width:100%;font-size:20px;padding:18px" id="payBtn" onclick="openPay()">Төлеу</button>
+<button class="btn3d green" style="width:100%;font-size:18px;padding:16px" id="payBtn" onclick="openPay()">Төлеу</button>
 </div>
 <div class="panel payScreen" id="payScreen" style="display:none"></div>
 <div class="panel waitScreen" id="myOrder" style="display:none"></div>
@@ -172,7 +177,9 @@ details.monthBox summary{font-size:22px;font-weight:900;cursor:pointer}
 
 <div class="view" id="chefView">
 <div class="darkHero"><h1>Аспаз кабинеті</h1><br><button class="backPill" onclick="show('clientView')">Мәзірге қайту</button>
-<div id="chefEmpty" class="chefEmpty"><div class="hat">👨‍🍳</div><h2>Тапсырыс жоқ</h2><p>Жаңа тапсырыс келгенде осы жерде үлкен болып шығады.</p></div></div>
+<div id="chefEmpty" class="chefEmpty">
+<svg viewBox="0 0 100 100" fill="none" stroke="#c8d4ab" stroke-width="3" stroke-linecap="round"><path d="M28 62c-10-2-16-10-14-19 2-8 9-13 17-12 2-9 10-15 19-15s17 6 19 15c8-1 15 4 17 12 2 9-4 17-14 19"/><path d="M28 62v18h44V62"/><path d="M28 72h44"/></svg>
+<h2>Тапсырыс жоқ</h2><p>Жаңа тапсырыс келгенде осы жерде үлкен болып шығады.</p></div></div>
 <div id="chefList"></div>
 <footer>ҚҰЛЖА · Луговский 29 · 8 777 349 44 12</footer>
 </div>
@@ -197,7 +204,7 @@ details.monthBox summary{font-size:22px;font-weight:900;cursor:pointer}
 <div id="managerGroups"></div>
 </div>
 <div id="managerArchive" style="display:none">
-<h2>🗄️ Өткендер</h2><p class="menuDesc" id="pastSummary"></p>
+<h2 style="font-size:24px">🗄️ Өткендер</h2><p class="menuDesc" id="pastSummary"></p>
 <div id="archiveList"></div>
 <div class="cashPanel" id="cashPanel"></div>
 <div class="reportPanel"><h2>📁 Есеп сақтау</h2>
@@ -224,8 +231,8 @@ details.monthBox summary{font-size:22px;font-weight:900;cursor:pointer}
 <div class="field"><label>Бағасы, тг</label><input id="newPrice" type="number" placeholder="1800"></div>
 <div class="field"><label>Дайындау, мин</label><input id="newTime" type="number" placeholder="15"></div></div>
 <div class="field"><label>Бөлімі</label><select id="newCat"><option value="hot">Ыстық тамақтар</option><option value="lagman">Лагмандар</option><option value="main">Екінші тағамдар</option><option value="salad">Салаттар</option></select></div>
-<button class="btn3d green" style="width:100%;font-size:20px;padding:18px" onclick="addFood()">+&nbsp; Мәзірге қосу</button>
-<h2 style="margin:26px 0 4px;font-size:28px">Мәзірдегі тағамдар</h2>
+<button class="btn3d green" style="width:100%;font-size:18px;padding:16px" onclick="addFood()">+&nbsp; Мәзірге қосу</button>
+<h2 style="margin:22px 0 4px;font-size:22px">Мәзірдегі тағамдар</h2>
 <div id="addedList"></div></div>
 </div>
 
@@ -240,38 +247,9 @@ const baseFoods=[
 {cat:'hot',code:23,name:'Гәнжинау',desc:'Қуырылған тұшпара',price:2000,time:15,photo:IMG.bread},
 {cat:'hot',code:24,name:'Лагман',desc:'Қолмен созылған кеспе',price:2000,time:15,photo:IMG.lagman},
 {cat:'hot',code:25,name:'Палау',desc:'Қазан палауы',price:2000,time:15,photo:IMG.plov},
-...[['Фирменный лагман «Кульджа»','Сиыр еті, жартылай ащы бұрыш, пекин қырыққабаты, жусай, фунчоза',1700],
-['Лагман по-домашнему','Үйдегідей лагман',1650],
-['Тудисыр лагман','Сиыр еті, ағаш саңырауқұлағы, картоп, бұрыш, балдыркөк, қызанақ',1800],
-['Гуйру лагман','Қуырылған сиыр еті, бұрыш, пекин қырыққабаты, балдыркөк, қызанақ',1600],
-['Суйру лагман','Қуырылған сиыр еті, бұрыш, пекин қырыққабаты, балдыркөк, қызанақ, қияр',1650],
-['Хоу-ха лагман','Сиыр еті көкөніспен, жұмыртқа',1600],
-['Тохо лагман','Тауық көкөніспен',1500],
-['Жусай-ру лагман','Сиыр еті, жусай, көкөніс',1650],
-['Ганбян цомян','Сиыр еті, жусай, бұрыш, күнжіт',1950],
-['Цомян','Қуырылған лагман, қуырылған сиыр еті, бұрыш',1850],
-['Дын-дын цомян','Ұсақ туралған қуырылған сиыр еті, қамыр, бұрыш',1750]].map((f,i)=>({cat:'lagman',code:27+i,name:f[0],desc:f[1],price:f[2],time:15,photo:IMG.lagman})),
-...[['Фирменное блюдо «Кульджа»','Сиыр еті, тауық филесі, шампиньон, пияз, черри, қаймақ',2550,20],
-['Мясо по-тайски','Тайша ет',2550,20],
-['Телятина по-бурбонски','Бұзау филесі, қуырылған саңырауқұлақ, ірімшік, майонез, гарнир',2200,20],
-['Бефстроганов','Сиыр еті, пияз, қаймақ, гарнир',2400,20],
-['Мясные биточки','Ет биточкалары',2100,20],
-['Стейк Александрия','Бұзау филесі, тауық филесі, қызанақ, қуырылған саңырауқұлақ, майонез',2450,25],
-['Филе Миньон','Филе миньон стейгі',3600,25],
-['Стейк Фламбе','Бұзау еті, қатты ірімшік, сары май',3300,25],
-['Фри с мясом','Сиыр филесі, фри',2100,20],
-['Запеченные говяжьи ребра','Пісірілген сиыр қабырғасы, дәмдеуіш',2500,20],
-['Колбасы запеченные','Пісірілген шұжық, қуырылған картоп гарнир',2300,20],
-['Жульен из говядины','Сиыр еті, саңырауқұлақ, кілегей, ірімшік',1250,20],
-['Жареная картошка по-домашнему','Үйдегідей қуырылған картоп',1550,20]].map((f,i)=>({cat:'main',code:38+i,name:f[0],desc:f[1],price:f[2],time:f[3],photo:IMG.main})),
-...[['Винегрет','Ашытылған қырыққабат, қызылша, картоп, жасыл бұршақ, қияр, пияз',1500],
-['Овощной','Қияр, қызанақ, шалғам, көк',1650],
-['Весенний','Қырыққабат, қызанақ, қияр, зәйтүн, лимон',1650],
-['По-домашнему','Қияр, қызанақ, май / майонез',1650],
-['Греческий','Фетакса, қияр, қызанақ, зәйтүн, лимон',1650],
-['Хам сай','Қызанақ, пияз, көк',1300],
-['Салат с грибами','Саңырауқұлақ, латук, айсберг, көк, черри, сарымсақ тұздығы',1850],
-['Микс','Көк микс, черри қызанақ, балқарағай жаңғағы, бальзам тұздығы',2100]].map((f,i)=>({cat:'salad',code:51+i,name:f[0],desc:f[1],price:f[2],time:10,photo:IMG.salad}))
+...[['Фирменный лагман «Кульджа»','Сиыр еті, жартылай ащы бұрыш, пекин қырыққабаты, жусай, фунчоза',1700],['Лагман по-домашнему','Үйдегідей лагман',1650],['Тудисыр лагман','Сиыр еті, ағаш саңырауқұлағы, картоп, бұрыш, балдыркөк, қызанақ',1800],['Гуйру лагман','Қуырылған сиыр еті, бұрыш, пекин қырыққабаты, балдыркөк, қызанақ',1600],['Суйру лагман','Қуырылған сиыр еті, бұрыш, пекин қырыққабаты, балдыркөк, қызанақ, қияр',1650],['Хоу-ха лагман','Сиыр еті көкөніспен, жұмыртқа',1600],['Тохо лагман','Тауық көкөніспен',1500],['Жусай-ру лагман','Сиыр еті, жусай, көкөніс',1650],['Ганбян цомян','Сиыр еті, жусай, бұрыш, күнжіт',1950],['Цомян','Қуырылған лагман, қуырылған сиыр еті, бұрыш',1850],['Дын-дын цомян','Ұсақ туралған қуырылған сиыр еті, қамыр, бұрыш',1750]].map((f,i)=>({cat:'lagman',code:27+i,name:f[0],desc:f[1],price:f[2],time:15,photo:IMG.lagman})),
+...[['Фирменное блюдо «Кульджа»','Сиыр еті, тауық филесі, шампиньон, пияз, черри, қаймақ',2550,20],['Мясо по-тайски','Тайша ет',2550,20],['Телятина по-бурбонски','Бұзау филесі, қуырылған саңырауқұлақ, ірімшік, майонез, гарнир',2200,20],['Бефстроганов','Сиыр еті, пияз, қаймақ, гарнир',2400,20],['Мясные биточки','Ет биточкалары',2100,20],['Стейк Александрия','Бұзау филесі, тауық филесі, қызанақ, қуырылған саңырауқұлақ, майонез',2450,25],['Филе Миньон','Филе миньон стейгі',3600,25],['Стейк Фламбе','Бұзау еті, қатты ірімшік, сары май',3300,25],['Фри с мясом','Сиыр филесі, фри',2100,20],['Запеченные говяжьи ребра','Пісірілген сиыр қабырғасы, дәмдеуіш',2500,20],['Колбасы запеченные','Пісірілген шұжық, қуырылған картоп гарнир',2300,20],['Жульен из говядины','Сиыр еті, саңырауқұлақ, кілегей, ірімшік',1250,20],['Жареная картошка по-домашнему','Үйдегідей қуырылған картоп',1550,20]].map((f,i)=>({cat:'main',code:38+i,name:f[0],desc:f[1],price:f[2],time:f[3],photo:IMG.main})),
+...[['Винегрет','Ашытылған қырыққабат, қызылша, картоп, жасыл бұршақ, қияр, пияз',1500],['Овощной','Қияр, қызанақ, шалғам, көк',1650],['Весенний','Қырыққабат, қызанақ, қияр, зәйтүн, лимон',1650],['По-домашнему','Қияр, қызанақ, май / майонез',1650],['Греческий','Фетакса, қияр, қызанақ, зәйтүн, лимон',1650],['Хам сай','Қызанақ, пияз, көк',1300],['Салат с грибами','Саңырауқұлақ, латук, айсберг, көк, черри, сарымсақ тұздығы',1850],['Микс','Көк микс, черри қызанақ, балқарағай жаңғағы, бальзам тұздығы',2100]].map((f,i)=>({cat:'salad',code:51+i,name:f[0],desc:f[1],price:f[2],time:10,photo:IMG.salad}))
 ];
 let added=[],orders=[],reports=[],foods=[];
 function rebuildFoods(){let map={};baseFoods.forEach(f=>map[f.code]={...f});
@@ -299,11 +277,7 @@ function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,
 function orderNo(o){return orders.indexOf(o)+1;}
 function isToday(o){let d=new Date(o.date),n=new Date();return d.getDate()===n.getDate()&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();}
 function hhmm(ts){let d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
-function queuePos(o){
-let active=orders.filter(x=>!x.archived&&x.status!=='cancelled'&&x.status!=='ready');
-let idx=active.findIndex(x=>x.id===o.id);
-return idx<0?0:idx+1;
-}
+function queuePos(o){let active=orders.filter(x=>!x.archived&&x.status!=='cancelled'&&x.status!=='ready');let idx=active.findIndex(x=>x.id===o.id);return idx<0?0:idx+1;}
 function renderMenu(){
 document.getElementById('menuList').innerHTML=sections.map(([cat,title])=>{
 let list=foods.filter(f=>f.cat===cat);if(!list.length)return '';
@@ -311,7 +285,7 @@ return `<h2 class="green">${title}</h2>`+list.map(f=>`
 <div class="food">
 <div class="foodPhoto"><img src="${f.photo||IMG[cat]||IMG.hot}" onerror="this.src='${IMG.hot}'"><div class="codeCircle">${f.code}</div><div class="timeBadge">${f.time} мин</div></div>
 <div class="foodBody"><div><h3>${f.name}</h3><p>${f.desc||''}</p></div><div class="price">${fmt(f.price)} тг</div><button class="addBtn" onclick="change(${f.code},1)">+</button></div>
-${cart[f.code]?`<div class="qtyRow"><button onclick="change(${f.code},-1)">−</button><b style="font-size:20px">${cart[f.code]}</b><button onclick="change(${f.code},1)">+</button>
+${cart[f.code]?`<div class="qtyRow"><button onclick="change(${f.code},-1)">−</button><b style="font-size:18px">${cart[f.code]}</b><button onclick="change(${f.code},1)">+</button>
 <div class="spicy"><button class="${(spicy[f.code]||'А')==='А'?'onA':''}" onclick="setSpicy(${f.code},'А')">А ащысыз</button><button class="${spicy[f.code]==='Б'?'onB':''}" onclick="setSpicy(${f.code},'Б')">Б ащы 🌶️</button></div></div>`:''}
 </div>`).join('');}).join('');renderCart();}
 function change(code,d){cart[code]=Math.max(0,(cart[code]||0)+d);renderMenu();}
@@ -323,21 +297,17 @@ document.getElementById('orderBar').style.display=count?'flex':'none';
 document.getElementById('total').textContent=fmt(sum)+' тг';document.getElementById('items').textContent=count+' тағам';
 document.getElementById('payBtn').textContent='Алдын ала төлеу · '+fmt(sum)+' тг';
 document.getElementById('cartList').innerHTML=items.map(i=>`<div>${i.code}-${i.spicy} ${i.name} ×${i.qty} = ${fmt(i.price*i.qty)} тг</div>`).join('')+`<hr><b>Барлығы · ~${Math.max(...items.map(i=>i.time),0)} мин · ${fmt(sum)} тг</b>`;}
-function openPay(){
-let items=cartItems();if(!items.length)return;
+function openPay(){let items=cartItems();if(!items.length)return;
 let sum=items.reduce((s,i)=>s+i.price*i.qty,0),mins=Math.max(...items.map(i=>i.time));
 let box=document.getElementById('payScreen');box.style.display='block';
-box.innerHTML=`<h2>Алдын ала төлем</h2>
-<p style="font-size:19px;font-weight:700">${place==='take'?'🛍️ Алып кету · ~'+mins+' мин күтесіз':'🍴 Осында жеу · '+tableNo+'-үстел · ~'+mins+' мин'}</p>
-${pay==='Kaspi QR'?'<div class="qr"><span>Kaspi QR</span></div><p style="font-size:19px;font-weight:700">Kaspi қосымшасымен сканерлеңіз</p>':'<div style="font-size:80px">💳</div><p style="font-size:19px;font-weight:700">Картаны немесе телефонды терминалға тигізіңіз</p>'}
-<button class="btn3d green" style="width:100%;font-size:21px;padding:18px" id="confirmPayBtn" onclick="confirmPay()">Төлеу · ${fmt(sum)} тг</button>
-<p style="color:var(--muted);font-weight:600">Демо: нақты ақша алынбайды. Кафе Kaspi QR-ын қосқанда төлем шынайы болады.</p>`;
+box.innerHTML=`<h2 style="margin:0;font-size:24px">Алдын ала төлем</h2>
+<p style="font-size:16px;font-weight:700">${place==='take'?'🛍️ Алып кету · ~'+mins+' мин күтесіз':'🍴 Осында жеу · '+tableNo+'-үстел · ~'+mins+' мин'}</p>
+${pay==='Kaspi QR'?'<div class="qr"><span>Kaspi QR</span></div><p style="font-size:16px;font-weight:700">Kaspi қосымшасымен сканерлеңіз</p>':'<div style="font-size:64px">💳</div><p style="font-size:16px;font-weight:700">Картаны немесе телефонды терминалға тигізіңіз</p>'}
+<button class="btn3d green" style="width:100%;font-size:18px;padding:16px" id="confirmPayBtn" onclick="confirmPay()">Төлеу · ${fmt(sum)} тг</button>
+<p style="color:var(--muted);font-weight:600;font-size:14px">Демо: нақты ақша алынбайды. Кафе Kaspi QR-ын қосқанда төлем шынайы болады.</p>`;
 box.scrollIntoView({behavior:'smooth'});}
-async function confirmPay(){
-let btn=document.getElementById('confirmPayBtn');btn.textContent='Төлем тексерілуде…';btn.disabled=true;
-await new Promise(r=>setTimeout(r,1400));
-await placeOrder();
-document.getElementById('payScreen').style.display='none';}
+async function confirmPay(){let btn=document.getElementById('confirmPayBtn');btn.textContent='Төлем тексерілуде…';btn.disabled=true;
+await new Promise(r=>setTimeout(r,1400));await placeOrder();document.getElementById('payScreen').style.display='none';}
 async function placeOrder(){let items=cartItems();if(!items.length)return;await loadData();
 let takeNo=orders.filter(o=>o.place==='Алып кету').length+1;
 let order={id:Date.now(),date:new Date().toISOString(),items:items,sum:items.reduce((s,i)=>s+i.price*i.qty,0),pay:pay,place:place==='table'?'Үстел №'+tableNo:'Алып кету',takeNo:place==='take'?takeNo:null,status:'waiting',readyAt:null,etaOffsetMin:0,closed:false,archived:false};
@@ -346,8 +316,7 @@ document.getElementById('myOrder').scrollIntoView({behavior:'smooth'});}
 function statusText(o){return o.status==='waiting'?'⏳ Қабылдауды күту':o.status==='cooking'?'👨‍🍳 Дайындалуда':o.status==='cancelled'?'❌ Болдырылмады':'✅ Дайын';}
 function timeLeft(o){if(o.status!=='cooking'||!o.readyAt)return '00:00';let sec=Math.max(0,Math.floor((o.readyAt-Date.now())/1000));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
 function orderHTML(o,buttons){return `<div class="orderCard"><b>${o.place}</b> <span class="badge ${o.status==='ready'?'ready':o.status==='cooking'?'cook':''}">${statusText(o)}</span><br><small>келді ${hhmm(o.date)} • Төленді · ${o.pay} • <b>${fmt(o.sum)} тг</b></small>${o.items.map(i=>`<div>${i.code}-${i.spicy} ${i.name} ×${i.qty}</div>`).join('')}${o.status==='cooking'?`<div class="timer">⏱️ ${timeLeft(o)} қалды</div>`:''}${buttons||''}</div>`;}
-function renderChef(){
-let list=orders.filter(o=>o.status!=='ready'&&o.status!=='cancelled'&&!o.archived);
+function renderChef(){let list=orders.filter(o=>o.status!=='ready'&&o.status!=='cancelled'&&!o.archived);
 document.getElementById('chefEmpty').style.display=list.length?'none':'block';
 document.getElementById('chefList').innerHTML=list.slice().reverse().map(o=>orderHTML(o,
 (o.status==='waiting'?`<button class="btn3d green" style="width:100%" onclick="acceptOrder(${o.id})">Қабылдадым<br><small>уақыт есебі басталады</small></button>`:`<button class="btn3d" onclick="addTime(${o.id},-5)">−5 мин</button> <button class="btn3d" onclick="addTime(${o.id},5)">+5 мин</button> <button class="btn3d green" onclick="readyOrder(${o.id})">Дайын</button>`)
@@ -358,28 +327,25 @@ async function readyOrder(id){await loadData();let o=orders.find(x=>x.id===id);o
 async function cancelOrder(id){if(!confirm('Тапсырысты болдырмайсыз ба? Кассаға кірмейді.'))return;await loadData();let o=orders.find(x=>x.id===id);o.status='cancelled';o.archived=true;await save();renderAll();}
 async function archiveOrder(id){await loadData();let o=orders.find(x=>x.id===id);o.archived=true;await save();renderAll();}
 function setManagerTab(t){managerTab=t;document.getElementById('tabCurrent').classList.toggle('on',t==='current');document.getElementById('tabArchive').classList.toggle('on',t==='archive');document.getElementById('managerCurrent').style.display=t==='current'?'block':'none';document.getElementById('managerArchive').style.display=t==='archive'?'block':'none';}
-function managerOrderHTML(o){
-let isTake=o.place==='Алып кету';let tableNum=(o.place.match(/\d+/)||[''])[0];let q=queuePos(o);
+function managerOrderHTML(o){let isTake=o.place==='Алып кету';let tableNum=(o.place.match(/\d+/)||[''])[0];let q=queuePos(o);
 return `<div class="mOrder">
 <div class="mOrderTop"><b>${isTake?'🛍️ Алып кету':'🍴 '+tableNum+'-үстел'}</b><span class="paidBadge">✓ Төленді · ${o.pay}</span></div>
-${isTake?`<div style="margin-top:10px"><span style="color:#8a5a00;font-weight:800">үстел жоқ · алу №${o.takeNo||orderNo(o)}</span></div>`:''}
+${isTake?`<div style="margin-top:8px"><span style="color:#8a5a00;font-weight:800;font-size:14px">үстел жоқ · алу №${o.takeNo||orderNo(o)}</span></div>`:''}
 <span class="queueBadge">${q>0?'Кезекте '+q+'-орын':'Кезектен шықты'}</span>
-<div style="margin-top:10px"><span class="mOrderMeta">келді ${hhmm(o.date)}</span><span class="mOrderSum">${fmt(o.sum)} тг</span></div>
+<div style="margin-top:8px"><span class="mOrderMeta">келді ${hhmm(o.date)}</span><span class="mOrderSum">${fmt(o.sum)} тг</span></div>
 ${o.items.map(i=>`<div class="mItem"><span class="mItemCode mono">${i.code}-${i.spicy}</span><span>${i.name}</span><span class="mItemQty">×${i.qty}</span></div>`).join('')}
-<div class="mOrderMeta" style="margin-top:12px">🕐 ${o.status==='ready'?'дайын':o.status==='cooking'?timeLeft(o)+' қалды · аспаз '+(o.etaOffsetMin>0?'+':'')+(o.etaOffsetMin||0)+' мин':'00:00 · күтілуде — уақыт әлі басталмады'}</div>
+<div class="mOrderMeta" style="margin-top:10px">🕐 ${o.status==='ready'?'дайын':o.status==='cooking'?timeLeft(o)+' қалды · аспаз '+(o.etaOffsetMin>0?'+':'')+(o.etaOffsetMin||0)+' мин':'00:00 · күтілуде — уақыт әлі басталмады'}</div>
 ${o.status==='ready'&&!o.archived?`<button class="archiveBtn" onclick="archiveOrder(${o.id})">🗄️ Берілді · архивке жіберу</button>
 <div class="readyStamp"><div class="chef">👨‍🍳</div><div><small>ҚҰЛЖА</small><b>ДАЙЫН</b><span>Тағы келіп тұрыңыз!</span></div></div>`:''}
 </div>`;}
-function pastOrderHTML(o){
-let cancelled=o.status==='cancelled';let isTake=o.place==='Алып кету';let tableNum=(o.place.match(/\d+/)||[''])[0];
+function pastOrderHTML(o){let cancelled=o.status==='cancelled';let isTake=o.place==='Алып кету';let tableNum=(o.place.match(/\d+/)||[''])[0];
 return `<div class="pastCard ${cancelled?'cancelled':''}">
 <div class="pastTop"><div class="pastIcon">${cancelled?'✕':'✓'}</div><b>${isTake?'Алып кету · алу №'+(o.takeNo||orderNo(o)):tableNum+'-үстел · №'+orderNo(o)}</b>
 <span class="${cancelled?'cancelBadge':'archBadge'}">${cancelled?'БОЛДЫРЫЛМАДЫ':'АРХИВТЕ'}</span><span class="pastSum">${fmt(o.sum)} тг</span></div>
 <div class="pastItems">${o.items.map(i=>`${i.code}-${i.spicy}×${i.qty}&nbsp; ${i.name}`).join('<br>')}</div>
 <div class="pastMeta">келді ${hhmm(o.date)} · төленді: ${o.pay} · ${isTake?'алып кетті':'осында жеді'}</div>
 </div>`;}
-function renderManager(){
-let now=new Date();
+function renderManager(){let now=new Date();
 document.getElementById('managerDate').textContent=now.getDate()+' '+MONTHS[now.getMonth()]+', '+DAYS[now.getDay()];
 let today=orders.filter(o=>isToday(o)&&o.status!=='cancelled');
 document.getElementById('todayCash').textContent=fmt(today.reduce((s,o)=>s+o.sum,0))+' тг';
@@ -427,7 +393,6 @@ ${afterClose.length?`<p class="cashNote" style="color:var(--red)">⚠️ Жаб�
 <hr style="border:none;border-top:2px dashed var(--line)">
 <button class="closeBtn" onclick="closeCashier()">🧾 ${lastReportToday?'Кассаны қайта жабу':'Кешкі кассаны жабу'} &nbsp;<span>· ${fmt(total)} тг</span></button>
 <p class="closeHint">Жұмыс уақыты аяқталғанда, кешке бір рет басасыз. Жабылған есеп төмендегі «Есеп сақтау» бөліміне түседі.</p>`;
-// Есептер ай бойынша жиналып
 if(!reports.length){
 document.getElementById('reportsList').innerHTML='<div class="emptyReport">Әзірге сақталған есеп жоқ.<br>Кешке кассаны жапқанда есеп осында түседі.</div>';
 }else{
@@ -438,7 +403,7 @@ let sum=g.list.reduce((s,r)=>s+r.total,0),kas=g.list.reduce((s,r)=>s+r.kaspi,0),
 let isCurrent=g.month===now.getMonth()&&g.year===now.getFullYear();
 return `<details class="monthBox" ${isCurrent?'open':''}><summary>📅 ${MONTHS[g.month]} ${g.year} · ${g.list.length} күн · ${fmt(sum)} тг</summary>
 <p style="margin:10px 0">Айлық ішінде: Kaspi ${fmt(kas)} тг · карта ${fmt(sum-kas)} тг · тұрғаны ${pinned}. Күнделік есептер жиналып тұр — көру үшін айды басыңыз.</p>
-${g.list.slice().reverse().map(r=>{let d=new Date(r.date);return `<div class="reportCard" style="background:#fff">${r.saved?'📌 ТҰР · ':''}<b style="font-size:21px">${d.getDate()} ${MONTHS[d.getMonth()]}, ${DAYS[d.getDay()]}${d.getDate()===now.getDate()&&isCurrent?' · бүгін':''}</b><br>
+${g.list.slice().reverse().map(r=>{let d=new Date(r.date);return `<div class="reportCard" style="background:#fff">${r.saved?'📌 ТҰР · ':''}<b style="font-size:17px">${d.getDate()} ${MONTHS[d.getMonth()]}, ${DAYS[d.getDay()]}${d.getDate()===now.getDate()&&isCurrent?' · бүгін':''}</b><br>
 Барлығы: <b>${fmt(r.total)} тг</b> · Kaspi: ${fmt(r.kaspi)} тг · Карта: ${fmt(r.card)} тг · ${r.count} тапсырыс · жабылды ${hhmm(r.date)}<br><br>
 <button class="btn3d" onclick="toggleSave(${r.id})">${r.saved?'📌 Тұрып тұр · белгіні алу':'📌 Керек · тұрсын'}</button>
 <button class="btn3d red" onclick="deleteReport(${r.id})">🗑️ Керек емес · өшіру</button></div>`;}).join('')}
@@ -490,8 +455,7 @@ document.getElementById('addedList').innerHTML=foods.map(f=>`
 <div style="flex:1;min-width:0"><h3>${f.name}${f.desc?' · <span style="color:var(--muted)">'+f.desc+'</span>':''}</h3></div>
 <div class="existPrice">${fmt(f.price)} тг · ${f.time} мин</div></div>
 <div class="existBtns"><button class="photoBtn" onclick="addExistPhoto(${f.code})">📷 Фото қосу</button><button class="removeBtn" onclick="deleteFood(${f.code})">🗑️ Алу</button></div></div>`).join('');}
-function renderMy(){
-let o=orders.find(x=>x.id===myOrderId);let box=document.getElementById('myOrder');
+function renderMy(){let o=orders.find(x=>x.id===myOrderId);let box=document.getElementById('myOrder');
 if(!o){box.style.display='none';return;}
 box.style.display='block';
 let isTake=o.place==='Алып кету';let q=queuePos(o);let mins=Math.max(...o.items.map(i=>i.time));
@@ -500,21 +464,21 @@ let body='';
 if(o.status==='waiting'){
 body=`<div class="queueBig">${q>0?'Кезекте '+q+'-орын'+(q===1?' · ең алдымен':''):'Кезектен шықты'}</div>
 <div class="timer">00:00 · күтілуде</div>
-<p style="font-size:19px;font-weight:700">Қабылдауды күту</p>
-<p style="color:var(--muted);font-weight:600;line-height:1.55">Тапсырыс аспазға кетті, бірақ әлі қабылданған жоқ. Аспаз «Қабылдадым» басқанда уақыт есебі басталады (шамамен ${mins} мин). Оған дейін күте тұрыңыз.</p>`;
+<p style="font-size:17px;font-weight:700">Қабылдауды күту</p>
+<p style="color:var(--muted);font-weight:600;line-height:1.5;font-size:15px">Тапсырыс аспазға кетті, бірақ әлі қабылданған жоқ. Аспаз «Қабылдадым» басқанда уақыт есебі басталады (шамамен ${mins} мин). Оған дейін күте тұрыңыз.</p>`;
 }else if(o.status==='cooking'){
 let left=o.readyAt-Date.now();
 body=`<div class="queueBig">${q>0?'Кезекте '+q+'-орын':'Кезектен шықты'}</div>
 <div class="timer">${left<=0?'уақыты келді':timeLeft(o)+' қалды'}</div>
-<p style="font-size:19px;font-weight:700">Қабылданды</p>
+<p style="font-size:17px;font-weight:700">Қабылданды</p>
 ${o.etaOffsetMin?`<p style="font-weight:700;color:var(--deep)">${o.etaOffsetMin>0?'Аспаз '+o.etaOffsetMin+' минут қосты':'Аспаз '+Math.abs(o.etaOffsetMin)+' минут шегерді — ертерек дайын болады'}<br>жаңа уақыт: ${hhmm(o.readyAt)}</p>`:''}`;
 }else if(o.status==='ready'){
-body=`<div style="font-size:70px">✅</div><p style="font-size:26px;font-weight:900;color:var(--deep)">${isTake?'Дайын! №'+(o.takeNo||orderNo(o))+' — кассадан алып кетіңіз':'Дайын! Даяшы әкеледі'}</p>`;
+body=`<div style="font-size:56px">✅</div><p style="font-size:21px;font-weight:900;color:var(--deep)">${isTake?'Дайын! №'+(o.takeNo||orderNo(o))+' — кассадан алып кетіңіз':'Дайын! Даяшы әкеледі'}</p>`;
 }else if(o.status==='cancelled'){
-body=`<div style="font-size:70px">❌</div><p style="font-size:24px;font-weight:900;color:var(--red)">Тапсырыс болдырылмады</p>`;
+body=`<div style="font-size:56px">❌</div><p style="font-size:20px;font-weight:900;color:var(--red)">Тапсырыс болдырылмады</p>`;
 }
-box.innerHTML=`<h2 style="margin:0 0 6px;font-size:28px">Күту экраны</h2>
-<p style="font-weight:800;font-size:19px">${title}</p>
+box.innerHTML=`<h2 style="margin:0 0 6px;font-size:22px">Күту экраны</h2>
+<p style="font-weight:800;font-size:16px">${title}</p>
 <p><span class="paidBadge">✓ Төленді · ${o.pay} · ${fmt(o.sum)} тг</span></p>
 ${o.items.map(i=>`<div>${i.code}-${i.spicy} ${i.name} ×${i.qty}</div>`).join('')}
 ${body}`;}
