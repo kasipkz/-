@@ -3,50 +3,231 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ҚҰЛЖА дәмханасы - Астана</title>
+<title>ҚҰЛЖА КАФЕСІ</title>
 <style>
-:root{--paper:#f8f2dd;--ink:#16200c;--green:#3fae00;--deep:#1c7200;--yellow:#ffd60a;--line:#d8cda6}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+:root{--paper:#f8f2dd;--ink:#16200c;--green:#3fae00;--deep:#1c7200;--yellow:#ffd60a;--gold:#c99700;--line:#d8cda6;--red:#ff2400}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(600px 300px at 10% 0,rgba(255,214,10,.4),transparent),var(--paper);color:var(--ink);padding-bottom:130px}
 .oyu{height:14px;background:repeating-linear-gradient(45deg,var(--deep) 0 14px,var(--yellow) 14px 28px)}
-header{position:sticky;top:0;background:#fffbe9;padding:14px 16px;box-shadow:0 10px 20px #0002;z-index:10;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900;color:var(--deep);text-shadow:0 2px 0 #2f9e00,0 4px 0 #155a00}
-.cartBtn{background:var(--yellow);border:3px solid var(--ink);border-radius:14px;padding:10px 14px;font-weight:900}
-.hero{margin:16px;background:linear-gradient(160deg,#1c7200,#0a1606);color:#fff;border-radius:28px;padding:28px 20px}
-.hero h1{font-size:40px;margin:0;line-height:1.05}.hero p{color:#d8f2b8;font-size:16px;line-height:1.6}
-.hero button{background:var(--yellow);border:none;border-radius:14px;padding:14px 20px;font-weight:900}
-.tabs{display:flex;gap:8px;padding:0 16px;overflow:auto}
-.tab{white-space:nowrap;border:2px solid var(--deep);background:#fff;color:var(--deep);border-radius:99px;padding:10px 16px;font-weight:800}
+header{text-align:center;padding:22px 14px 8px}
+.logo{font-size:44px;font-weight:900;color:var(--deep);cursor:pointer;text-shadow:0 1px 0 #2f9e00,0 2px 0 #278500,0 3px 0 #1c7200,0 4px 0 #155a00,0 5px 0 #0f4300,0 9px 14px rgba(0,0,0,.4)}
+.welcome{background:#fffef8;margin:14px;border:2px solid var(--line);border-radius:22px;padding:18px;text-align:center;font-size:17px;line-height:1.7;box-shadow:0 8px 0 rgba(0,0,0,.08),0 24px 30px -18px rgba(0,0,0,.5);transform:perspective(900px) rotateX(1deg)}
+.secret{color:var(--gold);font-weight:900;font-size:20px;cursor:pointer;text-shadow:0 2px 0 #7a5c00}
+.tabs{display:flex;gap:8px;padding:4px 14px;overflow:auto}
+.btn3d{border:none;border-radius:14px;padding:13px 18px;font-weight:900;background:linear-gradient(180deg,#ffe45c,var(--yellow));color:#111;box-shadow:0 6px 0 #b89a00,0 14px 20px rgba(0,0,0,.25);cursor:pointer}
+.btn3d:active{transform:translateY(5px);box-shadow:0 1px 0 #b89a00}
+.btn3d.green{background:linear-gradient(180deg,#5ed400,var(--green));color:#fff;box-shadow:0 6px 0 var(--deep),0 14px 20px rgba(0,0,0,.25)}
+.btn3d.red{background:linear-gradient(180deg,#ff5a3c,var(--red));color:#fff;box-shadow:0 6px 0 #a81600}
+.tab{white-space:nowrap;border:2px solid var(--deep);background:#fff;color:var(--deep);border-radius:99px;padding:10px 16px;font-weight:800;box-shadow:0 4px 0 var(--deep)}
 .tab.active{background:var(--deep);color:#fff}
-h2{margin:20px 16px 10px;font-size:27px}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
-.card{background:#fffef8;border:2px solid var(--line);border-radius:20px;padding:14px}
-.emoji{font-size:48px;text-align:center;background:#d8f2b8;border-radius:16px;padding:14px}
-.card h3{margin:10px 0 4px;font-size:16px}.card p{color:#5d6647;font-size:12px;margin:0;line-height:1.4}
-.price{font-size:19px;font-weight:900;color:var(--deep);margin:10px 0}
-.qty{display:flex;align-items:center;gap:10px}.qty button{width:38px;height:38px;border-radius:12px;border:none;background:var(--green);color:#fff;font-size:22px;font-weight:900}
-.order{position:fixed;left:12px;right:12px;bottom:12px;background:#16200c;color:#fff;border-radius:20px;padding:14px;display:none;justify-content:space-between;align-items:center;z-index:20}
-.order button{background:#25D366;border:none;color:#fff;border-radius:14px;padding:13px 16px;font-weight:900}
-.info{margin:16px 16px 120px;background:#fff;border-radius:20px;padding:18px;border:2px solid var(--line);line-height:1.9}
+h2{margin:18px 14px 10px;font-size:27px;text-shadow:0 2px 0 rgba(28,114,0,.3)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 14px}
+.card{background:linear-gradient(165deg,#fff,#fff8df);border:2px solid var(--line);border-radius:22px;padding:12px;box-shadow:0 8px 0 rgba(0,0,0,.07),0 26px 30px -18px rgba(0,0,0,.55);transform:perspective(800px) rotateX(1.5deg)}
+.card img,.emoji{width:100%;height:110px;object-fit:cover;border-radius:16px;background:#d8f2b8;display:grid;place-items:center;font-size:54px}
+.code{display:inline-block;background:var(--ink);color:var(--yellow);border-radius:8px;padding:2px 8px;font-weight:900;margin-top:8px}
+.card h3{margin:6px 0 3px;font-size:16px}.card p{color:#5d6647;font-size:12px;margin:0}
+.price{font-size:20px;font-weight:900;color:var(--deep);margin:8px 0}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:38px;height:38px;border-radius:12px;border:none;background:linear-gradient(180deg,#5ed400,var(--green));color:#fff;font-size:22px;font-weight:900;box-shadow:0 4px 0 var(--deep)}
+.qty button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+.spicy{display:flex;gap:6px;margin-top:9px}.spicy button{flex:1;padding:9px;border-radius:11px;border:2px solid var(--line);background:#fff;font-weight:800}
+.spicy button.onA{background:#d8f2b8;border-color:var(--green)}.spicy button.onB{background:#ffd9d2;border-color:var(--red)}
+.panel{margin:14px;background:#fffef8;border:2px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 8px 0 rgba(0,0,0,.07),0 24px 30px -18px rgba(0,0,0,.5)}
+.field{margin:10px 0}.field label{font-size:13px;font-weight:700}.field input,.field select{width:100%;padding:13px;border:2px solid var(--line);border-radius:13px;font-size:16px;margin-top:5px;background:#fff}
+.radio{display:flex;gap:8px}.radio button{flex:1;padding:13px;border-radius:13px;border:2px solid var(--line);background:#fff;font-weight:800}.radio button.on{background:var(--yellow);border-color:var(--gold)}
+.orderBar{position:fixed;left:12px;right:12px;bottom:12px;background:#16200c;color:#fff;border-radius:22px;padding:14px;display:none;justify-content:space-between;align-items:center;z-index:30;box-shadow:0 10px 0 rgba(0,0,0,.25),0 25px 35px rgba(0,0,0,.5)}
+.view{display:none}.view.active{display:block}
+.orderCard{border:2px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.06)}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;background:#fff3cd;font-weight:800;font-size:12px}
+.badge.ready{background:#d8f2b8}.badge.cook{background:#ffd9d2}
+.timer{font-size:34px;font-weight:900;color:var(--deep)}
+.qr{width:170px;height:170px;margin:12px auto;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/34px 34px;border:8px solid #fff;outline:3px solid #111;display:grid;place-items:center}
+.qr span{background:#fff;padding:8px 12px;font-weight:900;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 4px;border-bottom:1px dashed var(--line);text-align:left}
 </style>
 </head>
 <body>
 <div class="oyu"></div>
-<header><div class="logo">ҚҰЛЖА дәмханасы</div><button class="cartBtn">🛒 <span id="count">0</span></button></header>
-<section class="hero"><h1>Ұйғыр және еуропа асханасы! 🍜</h1>
-<p>🎉 Банкеттер 60 адамға дейін<br>🚗 Қала бойынша жеткізу<br>💰 Қолжетімді бағалар<br>📍 Астана, Иманбаева көшесі 8, Иманов бұрышы</p>
-<button onclick="document.getElementById('menu').scrollIntoView()">Мәзірді көру ↓</button></section>
-<div class="tabs" id="menu">
+
+<!-- КЛИЕНТ БЕТІ -->
+<div class="view active" id="clientView">
+<header><div class="logo" onclick="openOwner()">ҚҰЛЖА КАФЕСІ</div></header>
+<div class="welcome">
+Құлжаға – қош келдіңіз! Дәм мен берекенің мекені!<br>
+<span class="secret" onclick="openManager()">МЕНЕДЖЕР</span> – тапсырыс қабылдайды! Сізге үздік қызмет көрсетеді!<br>
+<span class="secret" onclick="openChef()">АСПАЗ</span> – дәмге ғашық етеді! Әр асы – ерекше дәм!
+</div>
+<div class="tabs">
 <button class="tab active" onclick="setCat('lagman',this)">🍜 Лағмандар</button>
 <button class="tab" onclick="setCat('main',this)">🥩 Екінші тағамдар</button>
 <button class="tab" onclick="setCat('salad',this)">🥗 Салаттар</button>
 </div>
 <h2 id="catTitle">🍜 Лағмандар</h2>
 <div class="menu" id="menuList"></div>
-<div class="info">
-<b>📍 Мекенжай:</b> Астана қ., Иманбаева көшесі 8, Иманов көшесінің бұрышы<br>
-<b>📞 Телефон:</b> 8 (7172) 94 62 66<br>
-<b>📱 Ұялы:</b> 8 (701) 742 03 90<br>
-<b>🎉 Банкет:</b> 60 адамға дейін<br>
-<b>ℹ️ Қызмет көрсету:</b> 10%
+
+<div class="panel" id="checkout" style="display:none">
+<h2 style="margin:0 0 8px">🧾 Тапсырыс</h2>
+<div id="cartList"></div>
+<div class="field"><label>Қайда ішесіз?</label>
+<div class="radio"><button id="placeTable" class="on" onclick="setPlace('table')">🍽️ Кафеде</button><button id="placeTake" onclick="setPlace('take')">🥡 Алып кетемін</button></div></div>
+<div class="field" id="tableField"><label>Үстел нөмірі</label><input id="tableNo" type="number" placeholder="Мысалы: 5"></div>
+<div class="field"><label>Алдын ала төлем</label>
+<div class="radio"><button id="payKaspi" class="on" onclick="setPay('Kaspi QR')">Kaspi QR</button><button id="payCard" onclick="setPay('Карта')">💳 Карта</button></div></div>
+<div id="qrBox"><div class="qr"><span>Kaspi QR</span></div><p style="text-align:center">QR-ды сканерлеп төлеңіз, сосын тапсырыс беріңіз</p></div>
+<button class="btn3d green" style="width:100%" onclick="placeOrder()">✅ Төледім, тапсырыс беру</button>
 </div>
-<div class="order" id="orderBar"><div><b id="total">0 тг</
+<div class="panel" id="myOrder" style="display:none"></div>
+</div>
+
+<!-- АСПАЗ -->
+<div class="view" id="chefView">
+<header><div class="logo">👨‍🍳 АСПАЗ КАБИНЕТІ</div></header>
+<div style="padding:0 14px"><button class="btn3d" onclick="show('clientView')">⬅️ Артқа</button></div>
+<div class="panel"><h2 style="margin-top:0">Жаңа тапсырыстар</h2><div id="chefList"></div></div>
+</div>
+
+<!-- МЕНЕДЖЕР -->
+<div class="view" id="managerView">
+<header><div class="logo">🧑‍💼 МЕНЕДЖЕР</div></header>
+<div style="padding:0 14px"><button class="btn3d" onclick="show('clientView')">⬅️ Артқа</button></div>
+<div class="panel"><h2 style="margin-top:0">📅 Айлық есеп</h2><div id="monthReport"></div></div>
+<div class="panel"><h2 style="margin-top:0">🧾 Барлық тапсырыстар</h2><div id="managerList"></div>
+<button class="btn3d red" style="width:100%;margin-top:14px" onclick="closeCashier()">🌙 Кассаны жабу</button></div>
+<div class="panel"><h2 style="margin-top:0">💾 Сақталған есептер</h2><div id="reportsList"></div></div>
+</div>
+
+<!-- МӘЗІР ҚОСУ -->
+<div class="view" id="ownerView">
+<header><div class="logo">➕ МӘЗІР ҚОСУ</div></header>
+<div style="padding:0 14px"><button class="btn3d" onclick="show('clientView')">⬅️ Артқа</button></div>
+<div class="panel">
+<div class="field"><label>Коды</label><input id="newCode" type="number" placeholder="Мысалы: 59"></div>
+<div class="field"><label>Аты</label><input id="newName" placeholder="Тағам аты"></div>
+<div class="field"><label>Қосымшасы (құрамы)</label><input id="newDesc" placeholder="Құрамы"></div>
+<div class="field"><label>Бағасы (теңге)</label><input id="newPrice" type="number" placeholder="2000"></div>
+<div class="field"><label>Дайындалу уақыты (минут)</label><input id="newTime" type="number" placeholder="15"></div>
+<div class="field"><label>Бөлімі</label><select id="newCat"><option value="lagman">Лағмандар</option><option value="main">Екінші тағамдар</option><option value="salad">Салаттар</option></select></div>
+<div class="field"><label>Фото</label><input id="newPhoto" type="file" accept="image/*" onchange="previewPhoto(event)"></div>
+<img id="photoPreview" style="width:100%;height:180px;object-fit:cover;border-radius:16px;display:none">
+<button class="btn3d green" style="width:100%;margin-top:14px" onclick="addFood()">➕ Қосу</button>
+</div>
+<div class="panel"><h2 style="margin-top:0">Қосылған тағамдар</h2><div id="addedList"></div></div>
+</div>
+
+<div class="orderBar" id="orderBar"><div><b id="total">0 тг</b><br><small id="items"></small></div><button class="btn3d" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">Тапсырыс ↓</button></div>
+
+<script>
+const baseFoods=[
+['lagman','Фирменный «Кульджа»',1700,15,'🍜'],['lagman','По-домашнему',1650,15,'🍜'],['lagman','Тудисыр',1800,15,'🍜'],['lagman','Гуйру',1600,15,'🍜'],['lagman','Суйру',1650,15,'🍜'],['lagman','Хоу-ха',1600,15,'🍜'],['lagman','Тохо',1500,15,'🍜'],['lagman','Жусай-ру',1650,15,'🍜'],['lagman','Ганбян цомян',1950,15,'🍝'],['lagman','Цомян',1850,15,'🍝'],['lagman','Дын-дын цомян',1750,15,'🍝'],
+['main','Фирменное «Кульджа»',2550,20,'⭐'],['main','Мясо по-тайски',2550,20,'🥩'],['main','Телятина по-бурбонски',2200,20,'🥩'],['main','Бефстроганов',2400,20,'🥘'],['main','Мясные биточки',2100,20,'🍖'],['main','Стейк Александрия',2450,25,'🥩'],['main','Филе Миньон',3600,25,'🥩'],['main','Стейк Фламбе',3300,25,'🔥'],['main','Фри с мясом',2100,20,'🍟'],['main','Запеченные говяжьи ребра',2500,20,'🍖'],['main','Колбасы запеченные',2300,20,'🌭'],['main','Жульен из говядины',1250,20,'🧀'],['main','Жареная картошка по-домашнему',1550,20,'🥔'],
+['salad','Винегрет',1500,10,'🥗'],['salad','Овощной',1650,10,'🥗'],['salad','Весенний',1650,10,'🥗'],['salad','По-домашнему',1650,10,'🥗'],['salad','Греческий',1650,10,'🥗'],['salad','Хам сай',1300,10,'🥗'],['salad','С грибами',1850,10,'🥗'],['salad','Микс',2100,10,'🥗']
+].map((f,i)=>({code:27+i,cat:f[0],name:f[1],desc:'',price:f[2],time:f[3],emoji:f[4],photo:''}));
+
+let added=JSON.parse(localStorage.getItem('qulja_added')||'[]');
+let orders=JSON.parse(localStorage.getItem('qulja_orders')||'[]');
+let reports=JSON.parse(localStorage.getItem('qulja_reports')||'[]');
+let foods=[...baseFoods,...added];
+let cart={},spicy={},cat='lagman',place='table',pay='Kaspi QR',myOrderId=null,newPhotoData='';
+const titles={lagman:'🍜 Лағмандар',main:'🥩 Екінші тағамдар',salad:'🥗 Салаттар'};
+function save(){localStorage.setItem('qulja_added',JSON.stringify(added));localStorage.setItem('qulja_orders',JSON.stringify(orders));localStorage.setItem('qulja_reports',JSON.stringify(reports));}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));window.scrollTo(0,0);renderAll();}
+function openManager(){if(prompt('🔐 Менеджер паролі:')==='1111')show('managerView');else alert('❌ Қате пароль');}
+function openChef(){if(prompt('🔐 Аспаз паролі:')==='2222')show('chefView');else alert('❌ Қате пароль');}
+function openOwner(){if(prompt('🔐 Кафе иесі паролі:')==='20270218')show('ownerView');else alert('❌ Қате пароль');}
+function setCat(c,btn){cat=c;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');document.getElementById('catTitle').textContent=titles[c];renderMenu();}
+function setPlace(p){place=p;document.getElementById('placeTable').classList.toggle('on',p==='table');document.getElementById('placeTake').classList.toggle('on',p==='take');document.getElementById('tableField').style.display=p==='table'?'block':'none';}
+function setPay(p){pay=p;document.getElementById('payKaspi').classList.toggle('on',p==='Kaspi QR');document.getElementById('payCard').classList.toggle('on',p==='Карта');document.getElementById('qrBox').style.display=p==='Kaspi QR'?'block':'none';}
+function renderMenu(){
+document.getElementById('menuList').innerHTML=foods.filter(f=>f.cat===cat).map(f=>`
+<div class="card">${f.photo?`<img src="${f.photo}">`:`<div class="emoji">${f.emoji||'🍽️'}</div>`}
+<span class="code">№ ${f.code}</span><h3>${f.name}</h3><p>${f.desc||''}</p><p>⏱️ ${f.time} минут</p>
+<div class="price">${f.price} тг</div>
+<div class="qty"><button onclick="change(${f.code},-1)">−</button><b>${cart[f.code]||0}</b><button onclick="change(${f.code},1)">+</button></div>
+<div class="spicy"><button class="${(spicy[f.code]||'А')==='А'?'onA':''}" onclick="setSpicy(${f.code},'А')">А - ащы емес</button><button class="${spicy[f.code]==='Б'?'onB':''}" onclick="setSpicy(${f.code},'Б')">Б - ащы 🌶️</button></div>
+</div>`).join('');
+renderCart();
+}
+function change(code,d){cart[code]=Math.max(0,(cart[code]||0)+d);renderMenu();}
+function setSpicy(code,s){spicy[code]=s;renderMenu();}
+function cartItems(){return foods.filter(f=>cart[f.code]>0).map(f=>({code:f.code,name:f.name,price:f.price,time:f.time,qty:cart[f.code],spicy:spicy[f.code]||'А'}));}
+function renderCart(){
+let items=cartItems(),sum=items.reduce((s,i)=>s+i.price*i.qty,0),count=items.reduce((s,i)=>s+i.qty,0);
+document.getElementById('checkout').style.display=count?'block':'none';
+document.getElementById('orderBar').style.display=count?'flex':'none';
+document.getElementById('total').textContent=sum+' тг';
+document.getElementById('items').textContent=count+' тағам';
+document.getElementById('cartList').innerHTML=items.map(i=>`<div>№${i.code} ${i.name} (${i.spicy}) x${i.qty} = ${i.price*i.qty} тг</div>`).join('')+`<hr><b>Барлығы: ${sum} тг</b>`;
+}
+function placeOrder(){
+let items=cartItems();if(!items.length)return;
+if(place==='table'&&!document.getElementById('tableNo').value){alert('Үстел нөмірін жазыңыз!');return;}
+let order={id:Date.now(),date:new Date().toISOString(),items:items,sum:items.reduce((s,i)=>s+i.price*i.qty,0),pay:pay,place:place==='table'?'Үстел №'+document.getElementById('tableNo').value:'Алып кету',status:'waiting',readyAt:null,extra:0,closed:false};
+orders.push(order);myOrderId=order.id;cart={};save();renderAll();alert('✅ Тапсырыс қабылданды! Күтілуде...');
+}
+function statusText(o){return o.status==='waiting'?'⏳ Күтілуде':o.status==='cooking'?'👨‍🍳 Дайындалып жатыр':'✅ Дайын!';}
+function timeLeft(o){
+if(o.status!=='cooking'||!o.readyAt)return '';
+let sec=Math.max(0,Math.floor((o.readyAt-Date.now())/1000));
+return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+}
+function orderHTML(o,buttons){
+return `<div class="orderCard"><b>${o.place}</b> <span class="badge ${o.status==='ready'?'ready':o.status==='cooking'?'cook':''}">${statusText(o)}</span><br>
+<small>${new Date(o.date).toLocaleString('kk-KZ')} • ${o.pay} • <b>${o.sum} тг</b></small>
+${o.items.map(i=>`<div>№${i.code} ${i.name} <b>(${i.spicy})</b> x${i.qty}</div>`).join('')}
+${o.status==='cooking'?`<div class="timer">⏱️ ${timeLeft(o)}</div>`:''}
+${buttons||''}</div>`;
+}
+function renderChef(){
+let list=orders.filter(o=>o.status!=='ready');
+document.getElementById('chefList').innerHTML=list.length?list.slice().reverse().map(o=>orderHTML(o,
+o.status==='waiting'?`<button class="btn3d green" onclick="acceptOrder(${o.id})">✅ Қабылдау</button>`:
+`<button class="btn3d" onclick="addTime(${o.id},-5)">−5 мин</button> <button class="btn3d" onclick="addTime(${o.id},5)">+5 мин</button> <button class="btn3d green" onclick="readyOrder(${o.id})">✅ Дайын</button>`
+)).join(''):'Жаңа тапсырыс жоқ';
+}
+function acceptOrder(id){let o=orders.find(x=>x.id===id);let mins=Math.max(...o.items.map(i=>i.time));o.status='cooking';o.readyAt=Date.now()+mins*60000;save();renderAll();}
+function addTime(id,m){let o=orders.find(x=>x.id===id);o.readyAt+=m*60000;save();renderAll();}
+function readyOrder(id){let o=orders.find(x=>x.id===id);o.status='ready';save();renderAll();}
+function renderManager(){
+document.getElementById('managerList').innerHTML=orders.length?orders.slice().reverse().map(o=>orderHTML(o)).join(''):'Тапсырыс жоқ';
+let now=new Date(),month=reports.filter(r=>{let d=new Date(r.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();});
+let open=orders.filter(o=>!o.closed);
+let mSum=month.reduce((s,r)=>s+r.total,0)+open.reduce((s,o)=>s+o.sum,0);
+let mKaspi=month.reduce((s,r)=>s+r.kaspi,0)+open.filter(o=>o.pay==='Kaspi QR').reduce((s,o)=>s+o.sum,0);
+let mCard=month.reduce((s,r)=>s+r.card,0)+open.filter(o=>o.pay==='Карта').reduce((s,o)=>s+o.sum,0);
+let mCount=month.reduce((s,r)=>s+r.count,0)+open.length;
+document.getElementById('monthReport').innerHTML=`<table><tr><th>Барлығы</th><th>Kaspi</th><th>Карта</th><th>Тапсырыс</th></tr><tr><td><b>${mSum} тг</b></td><td>${mKaspi} тг</td><td>${mCard} тг</td><td>${mCount}</td></tr></table>`;
+document.getElementById('reportsList').innerHTML=reports.length?reports.slice().reverse().map(r=>`
+<div class="orderCard">${r.saved?'📌 ':''}<b>${new Date(r.date).toLocaleDateString('kk-KZ')}</b><br>
+Барлығы: <b>${r.total} тг</b> • Kaspi: ${r.kaspi} тг • Карта: ${r.card} тг • Тапсырыс: ${r.count}<br><br>
+<button class="btn3d" onclick="toggleSave(${r.id})">${r.saved?'📌 Сақталған':'💾 Сақтау'}</button>
+<button class="btn3d red" onclick="deleteReport(${r.id})">🗑️ Өшіру</button></div>`).join(''):'Есеп жоқ';
+}
+function closeCashier(){
+let open=orders.filter(o=>!o.closed);
+if(!open.length){alert('Жабатын тапсырыс жоқ');return;}
+if(!confirm('Кассаны жабасыз ба?'))return;
+reports.push({id:Date.now(),date:new Date().toISOString(),total:open.reduce((s,o)=>s+o.sum,0),kaspi:open.filter(o=>o.pay==='Kaspi QR').reduce((s,o)=>s+o.sum,0),card:open.filter(o=>o.pay==='Карта').reduce((s,o)=>s+o.sum,0),count:open.length,saved:false});
+open.forEach(o=>o.closed=true);save();renderAll();alert('✅ Касса жабылды!');
+}
+function toggleSave(id){let r=reports.find(x=>x.id===id);r.saved=!r.saved;save();renderAll();}
+function deleteReport(id){if(confirm('Есепті өшіресіз бе?')){reports=reports.filter(r=>r.id!==id);save();renderAll();}}
+function previewPhoto(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{newPhotoData=reader.result;let img=document.getElementById('photoPreview');img.src=newPhotoData;img.style.display='block';};reader.readAsDataURL(file);}
+function addFood(){
+let f={code:+document.getElementById('newCode').value,name:document.getElementById('newName').value.trim(),desc:document.getElementById('newDesc').value.trim(),price:+document.getElementById('newPrice').value,time:+document.getElementById('newTime').value||15,cat:document.getElementById('newCat').value,photo:newPhotoData,emoji:'🍽️'};
+if(!f.code||!f.name||!f.price){alert('Коды, аты, бағасын толтырыңыз!');return;}
+added.push(f);foods=[...baseFoods,...added];newPhotoData='';save();renderAll();alert('✅ Тағам мәзірге қосылды!');
+}
+function deleteFood(code){if(confirm('Тағамды өшіресіз бе?')){added=added.filter(f=>f.code!==code);foods=[...baseFoods,...added];save();renderAll();}}
+function renderAdded(){
+document.getElementById('addedList').innerHTML=added.length?added.map(f=>`<div class="orderCard">№${f.code} <b>${f.name}</b> - ${f.price} тг, ${f.time} мин <button class="btn3d red" onclick="deleteFood(${f.code})">🗑️ Өшіру</button></div>`).join(''):'Қосылған тағам жоқ';
+}
+function renderMy(){
+let o=orders.find(x=>x.id===myOrderId);let box=document.getElementById('myOrder');
+if(!o){box.style.display='none';return;}
+box.style.display='block';
+box.innerHTML='<h2 style="margin-top:0">Менің тапсырысым</h2>'+orderHTML(o)+(o.status==='waiting'?'<p>⏳ Аспаз қабылдағанда таймер басталады</p>':'');
+}
+function renderAll(){renderMenu();renderChef();renderManager();renderAdded();renderMy();}
+renderAll();
+setInterval(()=>{renderChef();renderMy();},1000);
+</script>
+</body>
+</html>
