@@ -7,11 +7,12 @@
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap");
 :root{--paper:#f8f2dd;--card:#fffef8;--ink:#16200c;--muted:#5d6647;--green:#3fae00;--deep:#1c7200;--soft:#d8f2b8;--line:#d8cda6;--red:#ff2400;--amber:#ff9500;--yellow:#ffd60a;--dark:#0a1606}
-*{box-sizing:border-box}body{margin:0;font-family:"Onest",system-ui,sans-serif;color:var(--ink);padding-bottom:110px;background:radial-gradient(640px 320px at 12% -4%,rgba(255,214,10,.38),transparent 62%),radial-gradient(760px 420px at 92% 2%,rgba(63,174,0,.24),transparent 62%),linear-gradient(180deg,#fdf7de,var(--paper) 340px)}
+*{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;font-family:"Onest",system-ui,sans-serif;color:var(--ink);padding-bottom:110px;background:radial-gradient(640px 320px at 12% -4%,rgba(255,214,10,.38),transparent 62%),radial-gradient(760px 420px at 92% 2%,rgba(63,174,0,.24),transparent 62%),linear-gradient(180deg,#fdf7de,var(--paper) 340px)}
 .mono{font-family:"JetBrains Mono",monospace}
 .oyu{height:14px;background:linear-gradient(45deg,transparent 33.333%,var(--deep) 33.333%,var(--deep) 66.667%,transparent 66.667%),linear-gradient(-45deg,transparent 33.333%,var(--deep) 33.333%,var(--deep) 66.667%,transparent 66.667%);background-size:14px 28px;background-position:0 -14px}
-.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#fffbe9,#f8f2dd);box-shadow:0 14px 26px -14px rgba(60,70,20,.55)}
-.logo{font-size:26px;letter-spacing:1px;white-space:nowrap;font-weight:800;color:var(--deep);cursor:pointer;padding:10px 14px 6px;text-shadow:0 1px 0 #2f9e00,0 2px 0 #278500,0 3px 0 #1c7200,0 4px 0 #155a00,0 5px 0 #0f4300,0 8px 12px rgba(15,50,0,.4)}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#fffbe9,#f8f2dd)}
+.logo{font-size:26px;letter-spacing:1px;white-space:nowrap;font-weight:800;color:var(--deep);cursor:pointer;padding:10px 14px 6px;text-shadow:0 1px 0 #2f9e00,0 2px 0 #278500,0 3px 0 #1c7200,0 4px 0 #155a00,0 5px 0 #0f4300}
 #syncStatus{text-align:center;font-size:12px;color:var(--muted);padding:7px;font-weight:700}
 .welcome{margin:12px;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(165deg,#2f9e00,#0e2f05)}
 .welcome h1{margin:0;font-size:22px;font-weight:900}.welcome p{margin:4px 0 12px;color:#eef3df;font-weight:600;font-size:15px}
@@ -137,42 +138,42 @@ footer hr{border:none;border-top:2px solid var(--line);margin:16px 0}
 .payScreen,.waitScreen{text-align:center}.queueBig{font-size:21px;font-weight:900;color:var(--deep)}
 details.monthBox{background:#f6efda;border-radius:20px;padding:14px;margin:12px 0}
 details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
-/* АСПАЗ ПАНЕЛІ 6 ҚАТАР */
-#chefView{background:#021400;min-height:100vh}
+/* АСПАЗ ПАНЕЛІ 6 ҚАТАР, ЕНІ СЫЯДЫ */
+#chefView{background:#021400;min-height:100vh;overflow-x:hidden;max-width:100vw}
 #chefView .darkHero{background:#021400;border-bottom:3px solid #c99700;margin:0;border-radius:0;padding:12px 14px}
-.chefHead{display:flex;align-items:center;gap:9px;color:#fff;flex-wrap:wrap}
+.chefHead{display:flex;align-items:center;gap:9px;color:#fff;flex-wrap:wrap;max-width:100%}
 .chefHead .orn{color:#ffd60a;font-size:27px}
 .chefHead .brand{color:#ffd60a;font-size:24px;font-weight:900;letter-spacing:1px}
 .chefHead .sep{width:2px;height:32px;background:#c99700}
 .chefHead .title{font-size:20px;font-weight:800}
-.chefHead .queue{margin-left:auto;background:#0a5c00;border:2px solid #3fae00;color:#fff;border-radius:99px;padding:7px 14px;font-weight:900;font-size:15px}
+.chefHead .queue{background:#0a5c00;border:2px solid #3fae00;color:#fff;border-radius:99px;padding:7px 14px;font-weight:900;font-size:15px}
 .chefHead .gear{font-size:25px}
-.chefGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;padding:9px;background:#021400}
-@media(max-width:700px){.chefGrid{grid-template-columns:repeat(3,1fr)}}
-.chefCard{border-radius:16px;padding:9px;color:#fff;border:2px solid}
+.chefGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px;background:#021400;width:100%}
+@media(min-width:701px){.chefGrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.chefCard{border-radius:16px;padding:9px;color:#fff;border:2px solid;min-width:0;overflow:hidden}
 .chefCard.green{background:linear-gradient(165deg,#063d00,#021400);border-color:#3fae00;box-shadow:0 0 14px rgba(63,174,0,.5)}
 .chefCard.red{background:linear-gradient(165deg,#4a0500,#1a0200);border-color:#ff2400;box-shadow:0 0 14px rgba(255,36,0,.4)}
-.chefTop{display:flex;align-items:center;gap:7px}
-.chefCode{width:36px;height:31px;border-radius:99px;display:grid;place-items:center;font-size:16px;font-weight:900;color:#fff;flex:0 0 36px}
+.chefTop{display:flex;align-items:center;gap:7px;min-width:0}
+.chefCode{width:34px;height:30px;border-radius:99px;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;flex:0 0 34px}
 .green .chefCode{background:#12c400}.red .chefCode{background:#ff2400}
-.chefName{font-size:15px;font-weight:800;line-height:1.1}
-.chefInfo{display:flex;gap:7px;margin-top:9px;font-size:12px;font-weight:700;flex-wrap:wrap}
-.chefInfo .left{border-right:2px solid #c99700;padding-right:7px;line-height:1.5;white-space:nowrap}
-.chefPrice{color:#ffd60a;font-size:14px;font-weight:900;display:flex;align-items:center;white-space:nowrap}
-.chefBtn{width:100%;border:none;border-radius:99px;padding:9px 3px;font-weight:800;font-family:inherit;font-size:13px;margin-top:8px;cursor:pointer;color:#fff}
+.chefName{font-size:14px;font-weight:800;line-height:1.1;min-width:0;overflow-wrap:break-word}
+.chefInfo{display:flex;flex-direction:column;gap:4px;margin-top:9px;font-size:12px;font-weight:700}
+.chefInfo .left{line-height:1.5;overflow-wrap:break-word}
+.chefPrice{color:#ffd60a;font-size:14px;font-weight:900;white-space:nowrap}
+.chefBtn{width:100%;border:none;border-radius:99px;padding:9px 2px;font-weight:800;font-family:inherit;font-size:12px;margin-top:8px;cursor:pointer;color:#fff;white-space:normal;line-height:1.25}
 .chefBtn.accept{background:#12a800;border:2px solid #3fae00}
 .chefBtn.wait{background:#d40000;border:2px solid #ff2400}
-.chefFoot{display:flex;align-items:center;gap:10px;padding:11px 12px;border-top:3px solid #c99700;color:#fff;background:#021400;flex-wrap:wrap}
+.chefFoot{display:flex;align-items:center;gap:10px;padding:11px 12px;border-top:3px solid #c99700;color:#fff;background:#021400;flex-wrap:wrap;max-width:100%}
 .refreshBtn{background:#0a5c00;border:2px solid #3fae00;color:#fff;border-radius:99px;padding:9px 18px;font-weight:900;font-family:inherit;font-size:15px;cursor:pointer}
 .chefNow{font-size:16px;font-weight:700;margin:0 auto}
 .chefFoot .orn{color:#ffd60a;font-size:25px}
 .chefEmpty{text-align:center;padding:44px 8px 10px}
 .chefEmpty svg{width:80px;height:80px;opacity:.55}
 .chefEmpty h2{margin:10px 0 6px;color:#fff;font-size:24px}.chefEmpty p{color:#c8d4ab;font-size:15px;font-weight:600;margin:0}
-.timeBox{background:rgba(0,0,0,.35);border-radius:14px;padding:8px;margin-top:8px;color:#fff}
+.timeBox{background:rgba(0,0,0,.35);border-radius:14px;padding:8px;margin-top:8px;color:#fff;overflow:hidden}
 .timeBox b{font-size:13px}.offsetPill{display:inline-block;background:var(--amber);color:#231a05;border-radius:99px;padding:4px 10px;font-weight:900;margin:6px 0;font-size:12px}
-.timeBtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:7px}
-.timeBtns button{border:none;border-radius:9px;padding:7px 0;font-weight:900;font-family:inherit;font-size:10px;cursor:pointer}
+.timeBtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:7px}
+.timeBtns button{border:none;border-radius:9px;padding:7px 0;font-weight:900;font-family:inherit;font-size:10px;cursor:pointer;min-width:0}
 .timeBtns .minus{background:#1d4d05;color:#b7f28a}.timeBtns .plus{background:#5c2d00;color:#ffb35c}
 </style>
 </head>
@@ -380,7 +381,7 @@ return `<div class="chefCard ${accepted?'green':'red'}">
 <div class="left">🪑 ${o.place==='Алып кету'?'Алып кету':'Үстел: '+tableNum}<br>🕐 ${mins}</div>
 <div class="chefPrice">🪙 ${fmt(i.price*i.qty)} ₸</div>
 </div>
-<div style="margin-top:6px;font-weight:800;font-size:12px">${i.code}-${i.spicy} ×${i.qty} · келді ${hhmm(o.date)}</div>
+<div style="margin-top:6px;font-weight:800;font-size:12px;overflow-wrap:break-word">${i.code}-${i.spicy} ×${i.qty} · келді ${hhmm(o.date)}</div>
 ${accepted?`<div class="timeBox"><b>🕐 Уақытты өзгерту</b><br>
 <span class="offsetPill">${(o.etaOffsetMin>0?'+':'')+(o.etaOffsetMin||0)} мин</span>
 <div style="font-weight:800;font-size:13px">Дайын: ${hhmm(o.readyAt)}</div>
