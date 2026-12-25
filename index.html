@@ -25,10 +25,10 @@ body{margin:0;font-family:"Onest",system-ui,sans-serif;color:var(--ink);padding-
 .plusCircle{margin-left:auto;width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:28px;font-weight:900}
 h2{margin:16px 12px 6px;font-size:26px;font-weight:900}h2.green{color:var(--deep)}
 .menuDesc{margin:0 12px;color:var(--muted);font-size:15px;line-height:1.5;font-weight:600}
-.placeRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px}
-.placeCard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;cursor:pointer}
+.placeRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px}
+.placeCard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 8px;cursor:pointer}
 .placeCard.on{background:linear-gradient(165deg,#2f9e00,#0e2f05);color:#fff}
-.placeCard b{font-size:18px;display:block}.placeCard span{color:var(--muted);font-weight:600;font-size:14px}.placeCard.on span{color:#d8f2b8}
+.placeCard b{font-size:16px;display:block}.placeCard span{color:var(--muted);font-weight:600;font-size:13px}.placeCard.on span{color:#d8f2b8}
 .tables{display:flex;align-items:center;gap:8px;margin:0 12px 6px;font-weight:800;font-size:16px;flex-wrap:wrap}
 .tableBtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:17px;font-weight:900;font-family:inherit;cursor:pointer}
 .tableBtn.on{background:var(--deep);color:#fff}
@@ -193,15 +193,25 @@ details.monthBox summary{font-size:18px;font-weight:900;cursor:pointer}
 <div class="welcome"><h1>Құлжаға – қош келдіңіз!</h1><p>Дәм мен берекенің мекені!</p>
 <div class="roleCard yellow" onclick="openManager()"><b>МЕНЕДЖЕР</b><span>тапсырыс қабылдайды! Сізге үздік қызмет көрсетеді!</span></div>
 <div class="roleCard orange" onclick="openChef()"><b>АСПАЗ</b><span>дәмге ғашық етеді! Әр асы – ерекше дәм!</span></div></div>
+<div class="panel" style="text-align:center">
+<h2 style="margin:0 0 10px;font-size:24px">🔴 Тікелей эфир · @erekshedam</h2>
+<button class="btn3d red" id="liveBtn" style="font-size:18px;padding:16px 26px" onclick="toggleLive()">🔴 Эфирді көру</button>
+<div id="liveBox" style="display:none;margin-top:12px">
+<iframe id="liveFrame" style="width:100%;height:560px;border:none;border-radius:18px" allowfullscreen></iframe>
+</div>
+<p style="color:var(--muted);font-weight:700">Эфирді көріп отырып, төменнен заказ бер 👇<br>Атың эфирде аталады!</p>
+</div>
 <div class="addCard" onclick="openOwner()"><div class="addIcon">▦</div><div><h3>Мәзірге тағам қосу</h3><p>Бөлек бет ашылады · фотосымен қосасыз · клиент көрмейді</p></div><div class="plusCircle">+</div></div>
 <h2>Мәзір</h2>
 <p class="menuDesc">Тапсырыс беріп, алдын ала төлейсіз. Аспаз қоңырауды басып қабылдағанда ғана уақыт есебі басталады.</p>
 <div class="placeRow">
 <div class="placeCard on" id="placeTableCard" onclick="setPlace('table')"><span style="font-size:28px">🍴</span><b>Осында жеу ✓</b><span>Үстелге әкеледі</span></div>
 <div class="placeCard" id="placeTakeCard" onclick="setPlace('take')"><span style="font-size:28px">🛍️</span><b>Алып кету</b><span>Үйге алып кетесіз</span></div>
+<div class="placeCard" id="placeLiveCard" onclick="setPlace('live')"><span style="font-size:28px">🔴</span><b>Эфирден заказ</b><span>Атың эфирде аталады</span></div>
 </div>
 <div class="tables" id="tablesRow">Үстел: <span id="tableBtns"></span></div>
 <p class="menuDesc" id="takeNote" style="display:none">Алып кетуде үстел таңдалмайды.</p>
+<div class="field" id="liveNameRow" style="display:none;margin:12px"><label>Атыңды жаз</label><input id="liveName" placeholder="Мысалы: Айбек"></div>
 <div id="menuList"></div>
 <div class="panel" id="checkout" style="display:none">
 <h2 style="margin:0 0 8px;font-size:22px">🧾 Тапсырыс</h2><div id="cartList"></div>
@@ -322,6 +332,20 @@ const DAYS=['Жексенбі','Дүйсенбі','Сейсенбі','Сәрсе
 const TABLE_WORDS=['','Бірінші','Екінші','Үшінші','Төртінші','Бесінші','Алтыншы'];
 let saving=false;
 let soundOn=false,audioCtx=null,knownOrders=null,knownStatus={};
+function toggleLive(){
+let box=document.getElementById('liveBox');
+let frame=document.getElementById('liveFrame');
+let btn=document.getElementById('liveBtn');
+if(box.style.display==='none'){
+frame.src='https://www.tiktok.com/embed/@erekshedam/live';
+box.style.display='block';
+btn.textContent='✕ Эфирді жабу';
+}else{
+frame.src='';
+box.style.display='none';
+btn.textContent='🔴 Эфирді көру';
+}
+}
 function enableSound(){
 try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
 soundOn=true;playBell();
@@ -344,16 +368,20 @@ try{let u=new SpeechSynthesisUtterance(text);u.lang='kk-KZ';u.rate=0.9;u.volume=
 speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
 }
 function tableVoice(o,suffix){
+if(o.place.startsWith('Эфир')){let n=o.place.split('· ')[1]||'Қонақ';
+return suffix==='дайын'?'Эфирден '+n+', дайын! Эфирден '+n+', дайын!'
+:'Эфирден '+n+' тапсырыс берді! Эфирден '+n+' тапсырыс берді!';}
 let tn=+(o.place.match(/\d+/)||[0])[0];
 return o.place==='Алып кету'?'Алып кету, '+suffix+'! Алып кету, '+suffix+'!'
 :TABLE_WORDS[tn]+' үстел, '+suffix+'! '+TABLE_WORDS[tn]+' үстел, '+suffix+'!';
 }
+function placeLabel(o){return o.place==='Алып кету'?'🛍️ Алып кету':o.place.startsWith('Эфир')?'🔴 '+o.place:'🪑 '+o.place;}
 function showOrderAlert(o){
 let box=document.getElementById('orderAlert');
 box.style.background='rgba(255,36,0,.95)';
 document.getElementById('orderAlertTitle').innerHTML='ТАПСЫРЫС<br>ТҮСТІ!';
 document.getElementById('orderAlertText').innerHTML=
-(o.place==='Алып кету'?'🛍️ Алып кету':'🪑 '+o.place)+'<br>'+
+placeLabel(o)+'<br>'+
 o.items.map(i=>i.code+'-'+i.spicy+' '+i.name+' ×'+i.qty).join('<br>');
 box.style.display='block';
 setTimeout(()=>{box.style.display='none';},8000);
@@ -365,7 +393,7 @@ let box=document.getElementById('orderAlert');
 box.style.background='rgba(28,114,0,.96)';
 document.getElementById('orderAlertTitle').innerHTML='ДАЙЫН!';
 document.getElementById('orderAlertText').innerHTML=
-(o.place==='Алып кету'?'🛍️ Алып кету':'🪑 '+o.place)+'<br>'+
+placeLabel(o)+'<br>'+
 o.items.map(i=>i.code+'-'+i.spicy+' '+i.name+' ×'+i.qty).join('<br>')+
 '<br>Даяшы алып, клиентке жеткізсін!';
 box.style.display='block';
@@ -394,7 +422,13 @@ function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.togg
 function openManager(){if(prompt('🔐 Менеджер паролі:')==='1111'){show('managerView');enableSound();}else alert('❌ Қате пароль');}
 function openChef(){if(prompt('🔐 Аспаз паролі:')==='2222'){show('chefView');enableSound();}else alert('❌ Қате пароль');}
 function openOwner(){if(prompt('🔐 Кафе иесі паролі:')==='20270218')show('ownerView');else alert('❌ Қате пароль');}
-function setPlace(p){place=p;document.getElementById('placeTableCard').classList.toggle('on',p==='table');document.getElementById('placeTakeCard').classList.toggle('on',p==='take');document.getElementById('tablesRow').style.display=p==='table'?'flex':'none';document.getElementById('takeNote').style.display=p==='take'?'block':'none';}
+function setPlace(p){place=p;
+document.getElementById('placeTableCard').classList.toggle('on',p==='table');
+document.getElementById('placeTakeCard').classList.toggle('on',p==='take');
+document.getElementById('placeLiveCard').classList.toggle('on',p==='live');
+document.getElementById('tablesRow').style.display=p==='table'?'flex':'none';
+document.getElementById('takeNote').style.display=p==='take'?'block':'none';
+document.getElementById('liveNameRow').style.display=p==='live'?'block':'none';}
 function setTable(n){tableNo=n;renderTables();}
 function renderTables(){document.getElementById('tableBtns').innerHTML=[1,2,3,4,5,6].map(n=>`<button class="tableBtn ${n===tableNo?'on':''}" onclick="setTable(${n})">${n}</button>`).join(' ');}
 function setPay(p){pay=p;document.getElementById('payKaspi').classList.toggle('on',p==='Kaspi QR');document.getElementById('payCard').classList.toggle('on',p==='Карта');}
@@ -423,10 +457,11 @@ document.getElementById('total').textContent=fmt(sum)+' тг';document.getElemen
 document.getElementById('payBtn').textContent='Алдын ала төлеу · '+fmt(sum)+' тг';
 document.getElementById('cartList').innerHTML=items.map(i=>`<div>${i.code}-${i.spicy} ${i.name} ×${i.qty} = ${fmt(i.price*i.qty)} тг</div>`).join('')+`<hr><b>Барлығы · ~${Math.max(...items.map(i=>i.time),0)} мин · ${fmt(sum)} тг</b>`;}
 function openPay(){let items=cartItems();if(!items.length)return;
+if(place==='live'&&!document.getElementById('liveName').value.trim()){alert('Атыңды жаз, эфирде аталады 🔴');document.getElementById('liveName').focus();return;}
 let sum=items.reduce((s,i)=>s+i.price*i.qty,0),mins=Math.max(...items.map(i=>i.time));
 let box=document.getElementById('payScreen');box.style.display='block';
 box.innerHTML=`<h2 style="margin:0;font-size:24px">Алдын ала төлем</h2>
-<p style="font-size:16px;font-weight:700">${place==='take'?'🛍️ Алып кету · ~'+mins+' мин күтесіз':'🍴 Осында жеу · '+tableNo+'-үстел · ~'+mins+' мин'}</p>
+<p style="font-size:16px;font-weight:700">${place==='take'?'🛍️ Алып кету · ~'+mins+' мин күтесіз':place==='live'?'🔴 Эфирден заказ · '+document.getElementById('liveName').value.trim()+' · ~'+mins+' мин':'🍴 Осында жеу · '+tableNo+'-үстел · ~'+mins+' мин'}</p>
 ${pay==='Kaspi QR'?'<div class="qr"><span>Kaspi QR</span></div><p style="font-size:16px;font-weight:700">Kaspi қосымшасымен сканерлеңіз</p>':'<div style="font-size:64px">💳</div><p style="font-size:16px;font-weight:700">Картаны немесе телефонды терминалға тигізіңіз</p>'}
 <button class="btn3d green" style="width:100%;font-size:18px;padding:16px" id="confirmPayBtn" onclick="confirmPay()">Төлеу · ${fmt(sum)} тг</button>
 <p style="color:var(--muted);font-weight:600;font-size:14px">Демо: нақты ақша алынбайды.</p>`;
@@ -435,7 +470,7 @@ async function confirmPay(){enableSound();let btn=document.getElementById('confi
 await new Promise(r=>setTimeout(r,1400));await placeOrder();document.getElementById('payScreen').style.display='none';}
 async function placeOrder(){let items=cartItems();if(!items.length)return;await loadData();
 let takeNo=orders.filter(o=>o.place==='Алып кету').length+1;
-let order={id:Date.now(),date:new Date().toISOString(),items:items,sum:items.reduce((s,i)=>s+i.price*i.qty,0),pay:pay,place:place==='table'?'Үстел №'+tableNo:'Алып кету',takeNo:place==='take'?takeNo:null,status:'waiting',readyAt:null,etaOffsetMin:0,closed:false,archived:false};
+let order={id:Date.now(),date:new Date().toISOString(),items:items,sum:items.reduce((s,i)=>s+i.price*i.qty,0),pay:pay,place:place==='table'?'Үстел №'+tableNo:place==='live'?'Эфир · '+(document.getElementById('liveName').value.trim()||'Қонақ'):'Алып кету',takeNo:place==='take'?takeNo:null,status:'waiting',readyAt:null,etaOffsetMin:0,closed:false,archived:false};
 orders.push(order);myOrderIds.push(order.id);localStorage.setItem('qulja_mine',JSON.stringify(myOrderIds));cart={};await save();renderAll();
 document.getElementById('myOrder').scrollIntoView({behavior:'smooth'});}
 function timeLeft(o){if(o.status!=='cooking'||!o.readyAt)return '00:00';let sec=Math.max(0,Math.floor((o.readyAt-Date.now())/1000));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
@@ -450,10 +485,11 @@ document.getElementById('chefList').innerHTML='<div class="chefGrid">'
 let accepted=o.status==='cooking';
 let tableNum=(o.place.match(/\d+/)||[''])[0];
 let mins=accepted?timeLeft(o):i.time+' мин';
+let where=o.place==='Алып кету'?'Алып кету':o.place.startsWith('Эфир')?'🔴 '+o.place:'Үстел: '+tableNum;
 return `<div class="chefCard ${accepted?'green':'red'}">
 <div class="chefTop"><div class="chefCode">${String(i.code).padStart(2,'0')}</div><div class="chefName">${i.name}</div></div>
 <div class="chefInfo">
-<div class="left">🪑 ${o.place==='Алып кету'?'Алып кету':'Үстел: '+tableNum}<br>🕐 ${mins}</div>
+<div class="left">🪑 ${where}<br>🕐 ${mins}</div>
 <div class="chefPrice">🪙 ${fmt(i.price*i.qty)} ₸</div>
 </div>
 <div style="margin-top:6px;font-weight:800;font-size:12px;overflow-wrap:break-word">${i.code}-${i.spicy} ×${i.qty} · келді ${hhmm(o.date)}</div>
@@ -490,9 +526,9 @@ await loadData();orders=orders.filter(o=>!ids.includes(o.id));await save();rende
 async function clearArchive(){if(!confirm('Архивтегі барлық тапсырыс біржола өшіріледі. Тазалайсыз ба?'))return;
 await loadData();orders=orders.filter(o=>!o.archived);await save();renderAll();}
 function setManagerTab(t){managerTab=t;document.getElementById('tabCurrent').classList.toggle('on',t==='current');document.getElementById('tabArchive').classList.toggle('on',t==='archive');document.getElementById('managerCurrent').style.display=t==='current'?'block':'none';document.getElementById('managerArchive').style.display=t==='archive'?'block':'none';}
-function managerOrderHTML(o){let isTake=o.place==='Алып кету';let tableNum=(o.place.match(/\d+/)||[''])[0];let q=queuePos(o);
+function managerOrderHTML(o){let isTake=o.place==='Алып кету';let isLive=o.place.startsWith('Эфир');let tableNum=(o.place.match(/\d+/)||[''])[0];let q=queuePos(o);
 return `<div class="mOrder">
-<div class="mOrderTop"><b>${isTake?'🛍️ Алып кету':'🍴 '+tableNum+'-үстел'}</b><span class="paidBadge">✓ Төленді · ${o.pay}</span></div>
+<div class="mOrderTop"><b>${isTake?'🛍️ Алып кету':isLive?'🔴 '+o.place:'🍴 '+tableNum+'-үстел'}</b><span class="paidBadge">✓ Төленді · ${o.pay}</span></div>
 ${isTake?`<div style="margin-top:8px"><span style="color:#8a5a00;font-weight:800;font-size:14px">үстел жоқ · алу №${o.takeNo||orderNo(o)}</span></div>`:''}
 <span class="queueBadge">${q>0?'Кезекте '+q+'-орын':'Кезектен шықты'}</span>
 <div style="margin-top:8px"><span class="mOrderMeta">келді ${hhmm(o.date)}</span><span class="mOrderSum">${fmt(o.sum)} тг</span></div>
@@ -501,12 +537,12 @@ ${o.items.map(i=>`<div class="mItem"><span class="mItemCode mono">${i.code}-${i.
 ${o.status==='ready'&&!o.archived?`<button class="archiveBtn" onclick="archiveOrder(${o.id})">🗄️ Берілді · архивке жіберу</button>
 <div class="readyStamp"><div class="chef"><span class="ringBell">🔔</span></div><div><small>ҚҰЛЖА</small><b>ДАЙЫН</b><span>Тағы келіп тұрыңыз!</span></div></div>`:''}
 </div>`;}
-function pastOrderHTML(o){let cancelled=o.status==='cancelled';let isTake=o.place==='Алып кету';let tableNum=(o.place.match(/\d+/)||[''])[0];
+function pastOrderHTML(o){let cancelled=o.status==='cancelled';let isTake=o.place==='Алып кету';let isLive=o.place.startsWith('Эфир');let tableNum=(o.place.match(/\d+/)||[''])[0];
 return `<div class="pastCard ${cancelled?'cancelled':''}">
-<div class="pastTop"><div class="pastIcon">${cancelled?'✕':'✓'}</div><b>${isTake?'Алып кету · алу №'+(o.takeNo||orderNo(o)):tableNum+'-үстел · №'+orderNo(o)}</b>
+<div class="pastTop"><div class="pastIcon">${cancelled?'✕':'✓'}</div><b>${isTake?'Алып кету · алу №'+(o.takeNo||orderNo(o)):isLive?'🔴 '+o.place:tableNum+'-үстел · №'+orderNo(o)}</b>
 <span class="${cancelled?'cancelBadge':'archBadge'}">${cancelled?'БОЛДЫРЫЛМАДЫ':'АРХИВТЕ'}</span><span class="pastSum">${fmt(o.sum)} тг</span></div>
 <div class="pastItems">${o.items.map(i=>`${i.code}-${i.spicy}×${i.qty}&nbsp; ${i.name}`).join('<br>')}</div>
-<div class="pastMeta">келді ${hhmm(o.date)} · төленді: ${o.pay} · ${isTake?'алып кетті':'осында жеді'}</div>
+<div class="pastMeta">келді ${hhmm(o.date)} · төленді: ${o.pay} · ${isTake?'алып кетті':isLive?'эфирден':'осында жеді'}</div>
 <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:800"><input type="checkbox" class="pastCheck" value="${o.id}"> Таңдау</label>
 <button class="delOrderBtn" onclick="deleteOrder(${o.id})">🗑️ Осыны өшіру</button>
 </div>`;}
@@ -625,8 +661,8 @@ let mine=myOrderIds.map(id=>orders.find(x=>x.id===id)).filter(Boolean);
 if(!mine.length){box.style.display='none';box.innerHTML='';return;}
 box.style.display='block';
 box.innerHTML='<h2>Менің тапсырыстарым · '+mine.length+'</h2>'+mine.map(o=>{
-let isTake=o.place==='Алып кету';let q=queuePos(o);let mins=Math.max(...o.items.map(i=>i.time));
-let title=isTake?'Алып кету (үстел жоқ) · алу №'+(o.takeNo||orderNo(o)):o.place.replace('Үстел №','')+'-үстел · тапсырыс №'+orderNo(o);
+let isTake=o.place==='Алып кету';let isLive=o.place.startsWith('Эфир');let q=queuePos(o);let mins=Math.max(...o.items.map(i=>i.time));
+let title=isTake?'Алып кету (үстел жоқ) · алу №'+(o.takeNo||orderNo(o)):isLive?'🔴 '+o.place+' · тапсырыс №'+orderNo(o):o.place.replace('Үстел №','')+'-үстел · тапсырыс №'+orderNo(o);
 let body='';
 if(o.status==='waiting'){
 body=`<div class="queueBig">${q>0?'Кезекте '+q+'-орын'+(q===1?' · ең алдымен':''):'Кезектен шықты'}</div>
@@ -642,7 +678,7 @@ ${o.etaOffsetMin?`<p style="font-weight:700;color:var(--deep)">${o.etaOffsetMin>
 }else if(o.status==='ready'){
 body=`<div class="ringBell" style="font-size:64px">🔔</div>
 <p style="font-size:24px;font-weight:900;color:var(--deep)">ДАЙЫН!</p>
-<p style="font-size:17px;font-weight:800">${isTake?'№'+(o.takeNo||orderNo(o))+' — кассадан алып кетіңіз':'Даяшы әкеледі'}</p>
+<p style="font-size:17px;font-weight:800">${isTake?'№'+(o.takeNo||orderNo(o))+' — кассадан алып кетіңіз':isLive?'Эфирден дайын болды!':'Даяшы әкеледі'}</p>
 <button class="btn3d green" style="font-size:18px;padding:16px 22px;margin-top:10px" onclick="clearMy(${o.id})">🔔 Қоңырауды өшіру · Қабылдап алдым ✓</button>`;
 }else if(o.status==='cancelled'){
 body=`<div style="font-size:56px">❌</div><p style="font-size:20px;font-weight:900;color:var(--red)">Тапсырыс болдырылмады</p>`;
